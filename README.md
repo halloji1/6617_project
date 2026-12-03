@@ -418,14 +418,14 @@ For a skew-symmetric generator, $C(h\Omega)^\top C(h\Omega)=I$ and $C(h\Omega)=\
 To investigate the scalability hint in the handout, write
 
 $$
-\Omega=\sum_{i<j}\omega_{ij}J_{ij},\qquad
+\Omega=\sum_{i\lt j}\omega_{ij}J_{ij},\qquad
 J_{ij}=e_i e_j^\top-e_j e_i^\top.
 $$
 
 Approximate a matrix exponential using a product of plane rotations:
 
 $$
-\exp(h\Omega)\approx\prod_{i<j}\exp(h\omega_{ij}J_{ij}).
+\exp(h\Omega)\approx\prod_{i\lt j}\exp(h\omega_{ij}J_{ij}).
 $$
 
 Each factor is a Givens rotation and updates only two columns of $Q$. Retaining the $k$ largest independent entries of $\Omega$ gives a sparse generator and $k$ rotations. A fixed order of rotations makes the method reproducible.
