@@ -1,0 +1,6 @@
+{
+  "beta": 0.5,
+  "refine_step_size": 0.05,
+  "chains": 4000,
+  "seed": 0
+}

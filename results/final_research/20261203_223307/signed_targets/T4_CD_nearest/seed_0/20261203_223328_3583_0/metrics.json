@@ -1,0 +1,60 @@
+{
+  "train_seconds_this_session": 356.08725810050964,
+  "train": {
+    "flow_matching_loss": 0.1987481564283371,
+    "loss_by_time_quarter": [
+      0.2688910961151123,
+      0.20476803183555603,
+      0.15506252646446228,
+      0.16140411794185638
+    ],
+    "valid_solution_rate": 0.064453125,
+    "valid_standard_error": 0.010852249881733047,
+    "exact_match_accuracy": 0.02734375,
+    "node_matching_accuracy": 0.3186848958333333,
+    "graph_matching_error": 11.4140625,
+    "endpoint_error": 3.468202629014074,
+    "signed_permutation_distance": 1.6205132877781818,
+    "max_orthogonality_error": 8.602147380429244e-15,
+    "num_samples": 512,
+    "zero_generator_loss": 0.31794801354408264
+  },
+  "val": {
+    "flow_matching_loss": 0.1944049596786499,
+    "loss_by_time_quarter": [
+      0.2629738748073578,
+      0.2100200057029724,
+      0.1551920473575592,
+      0.15732015669345856
+    ],
+    "valid_solution_rate": 0.08984375,
+    "valid_standard_error": 0.017872361101749213,
+    "exact_match_accuracy": 0.0234375,
+    "node_matching_accuracy": 0.3033854166666667,
+    "graph_matching_error": 11.40625,
+    "endpoint_error": 3.4462221479132626,
+    "signed_permutation_distance": 1.617377018029997,
+    "max_orthogonality_error": 8.406053987069186e-15,
+    "num_samples": 256,
+    "zero_generator_loss": 0.31160682439804077
+  },
+  "test": {
+    "flow_matching_loss": 0.20182673633098602,
+    "loss_by_time_quarter": [
+      0.26955506205558777,
+      0.21470294892787933,
+      0.15701232850551605,
+      0.15603867173194885
+    ],
+    "valid_solution_rate": 0.072265625,
+    "valid_standard_error": 0.011443074499055588,
+    "exact_match_accuracy": 0.021484375,
+    "node_matching_accuracy": 0.3173828125,
+    "graph_matching_error": 11.4375,
+    "endpoint_error": 3.4285985562475867,
+    "signed_permutation_distance": 1.5990896410032363,
+    "max_orthogonality_error": 8.393457304084971e-15,
+    "num_samples": 512,
+    "zero_generator_loss": 0.31700655817985535
+  }
+}

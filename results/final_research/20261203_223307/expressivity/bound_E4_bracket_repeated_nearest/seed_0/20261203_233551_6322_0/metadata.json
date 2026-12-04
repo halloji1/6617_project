@@ -1,0 +1,17 @@
+{
+  "started": "2026-12-03T23:35:51.159613",
+  "git_commit": "d2e62bc30963fc8b79376f113bcf86385c18e9f0",
+  "git_status": "M README.md\n?? .DS_Store\n?? data.py\n?? energy.py\n?? experiments/\n?? features.py\n?? geometry.py\n?? integrators.py\n?? losses.py\n?? main.py\n?? metrics.py\n?? models.py\n?? pipeline.py\n?? requirements.txt\n?? results/\n?? tests/",
+  "source_fingerprint": "739ecac3d175de92901702d968b5e7890e6176eb40d31579a9eafd0db6ac5708",
+  "device": "cpu",
+  "geometry_precision": "float64",
+  "network_precision": "float32",
+  "torch_threads": 1,
+  "python": "3.12.7",
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "torch": "2.15.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "seed": 0,
+  "seed_data": 0
+}

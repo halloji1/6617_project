@@ -1,0 +1,35 @@
+{
+  "started": "2026-12-03T23:11:10.106829",
+  "git_commit": "d2e62bc30963fc8b79376f113bcf86385c18e9f0",
+  "git_status": "M README.md\n?? .DS_Store\n?? data.py\n?? energy.py\n?? experiments/\n?? features.py\n?? geometry.py\n?? integrators.py\n?? losses.py\n?? main.py\n?? metrics.py\n?? models.py\n?? pipeline.py\n?? requirements.txt\n?? results/\n?? tests/",
+  "source_fingerprint": "86e169e275c46fea56edd9c0b51872bcb9206cf20681ed274184c4359d08f522",
+  "device": "cpu",
+  "geometry_precision": "float64",
+  "network_precision": "float32",
+  "torch_threads": 1,
+  "python": "3.12.7",
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "torch": "2.15.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "seed": 2,
+  "seed_data": 0,
+  "parameters": 374178,
+  "architecture": "DoubleBracketFM(\n  (symmetric_head): Sequential(\n    (0): Linear(in_features=181, out_features=381, bias=True)\n    (1): SiLU()\n    (2): Linear(in_features=381, out_features=381, bias=True)\n    (3): SiLU()\n    (4): Linear(in_features=381, out_features=381, bias=True)\n    (5): SiLU()\n    (6): Linear(in_features=381, out_features=36, bias=True)\n  )\n)",
+  "optimizer_steps": 48000,
+  "data_hashes": {
+    "train": "1aa024a639cc86ec254c685f0b580044a26b42a9d6bf14e1acde92fa8de16b08",
+    "val": "ec64677781cdec42b72860a3aa2db5f4dbcb31ed9d2b70b0046c0016f97af33f",
+    "test": "6f52c6219aad1c03b072ce861105c91b5f3473f87af8bb50f1d6947b5479ee26"
+  },
+  "structures": {
+    "train": 104,
+    "val": 18,
+    "test": 27
+  },
+  "sample_counts": {
+    "train": 2048,
+    "val": 256,
+    "test": 512
+  }
+}

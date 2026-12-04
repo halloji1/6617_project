@@ -1,0 +1,164 @@
+{
+  "S1": {
+    "start": "random",
+    "refinement": "none",
+    "settings": {
+      "beta": 0.1
+    },
+    "valid": 0.001953125,
+    "distance_mean": 1.906472061147029,
+    "concentration": {
+      "0.1": 0.0,
+      "0.25": 0.0,
+      "0.5": 0.0,
+      "1.0": 0.0
+    },
+    "valid_concentration": {
+      "0.1": 0.0,
+      "0.25": 0.0,
+      "0.5": 0.0,
+      "1.0": 0.0
+    },
+    "graph_energy": 0.23746137490442404,
+    "perm_energy": 0.6215419607875536,
+    "orthogonality_max": 1.945567001642293e-15,
+    "seconds": 6.082933396100998e-06
+  },
+  "S2": {
+    "start": "random",
+    "refinement": "deterministic",
+    "settings": {
+      "refine_step_size": 1.0,
+      "refine_steps": 200,
+      "beta": 0.1
+    },
+    "valid": 0.375,
+    "distance_mean": 0.654243563446507,
+    "concentration": {
+      "0.1": 0.373046875,
+      "0.25": 0.373046875,
+      "0.5": 0.373046875,
+      "1.0": 0.681640625
+    },
+    "valid_concentration": {
+      "0.1": 0.373046875,
+      "0.25": 0.373046875,
+      "0.5": 0.373046875,
+      "1.0": 0.373046875
+    },
+    "graph_energy": 0.04790145734230738,
+    "perm_energy": 0.1446303294670357,
+    "orthogonality_max": 4.48893297546137e-14,
+    "seconds": 1.7426792909391224
+  },
+  "S3": {
+    "start": "random",
+    "refinement": "stochastic",
+    "settings": {
+      "refine_step_size": 1.0,
+      "refine_steps": 200,
+      "beta": 0.1,
+      "temperature": 0.01,
+      "schedule": "fixed"
+    },
+    "valid": 0.60546875,
+    "distance_mean": 1.2932215520943824,
+    "concentration": {
+      "0.1": 0.0,
+      "0.25": 0.0,
+      "0.5": 0.0,
+      "1.0": 0.154296875
+    },
+    "valid_concentration": {
+      "0.1": 0.0,
+      "0.25": 0.0,
+      "0.5": 0.0,
+      "1.0": 0.1484375
+    },
+    "graph_energy": 0.06879573882170073,
+    "perm_energy": 0.3876791028932346,
+    "orthogonality_max": 4.5075475716526105e-14,
+    "seconds": 2.0601043328642845
+  },
+  "S4": {
+    "start": "model",
+    "refinement": "none",
+    "settings": {
+      "beta": 0.1
+    },
+    "valid": 0.283203125,
+    "distance_mean": 0.8274729816803741,
+    "concentration": {
+      "0.1": 0.0078125,
+      "0.25": 0.15234375,
+      "0.5": 0.333984375,
+      "1.0": 0.611328125
+    },
+    "valid_concentration": {
+      "0.1": 0.00390625,
+      "0.25": 0.064453125,
+      "0.5": 0.142578125,
+      "1.0": 0.23046875
+    },
+    "graph_energy": 0.16823043376110122,
+    "perm_energy": 0.1962538420462045,
+    "orthogonality_max": 8.158132489107926e-15,
+    "seconds": 0.476823166012764
+  },
+  "S5": {
+    "start": "model",
+    "refinement": "deterministic",
+    "settings": {
+      "refine_step_size": 1.0,
+      "refine_steps": 200,
+      "beta": 0.1
+    },
+    "valid": 0.849609375,
+    "distance_mean": 0.1407088132682554,
+    "concentration": {
+      "0.1": 0.849609375,
+      "0.25": 0.849609375,
+      "0.5": 0.849609375,
+      "1.0": 0.94140625
+    },
+    "valid_concentration": {
+      "0.1": 0.849609375,
+      "0.25": 0.849609375,
+      "0.5": 0.849609375,
+      "1.0": 0.849609375
+    },
+    "graph_energy": 0.011983109281172882,
+    "perm_energy": 0.027489645164592864,
+    "orthogonality_max": 4.490948710980426e-14,
+    "seconds": 2.346088415943086
+  },
+  "S6": {
+    "start": "model",
+    "refinement": "stochastic",
+    "settings": {
+      "refine_step_size": 1.0,
+      "refine_steps": 200,
+      "beta": 0.1,
+      "temperature": 0.001,
+      "schedule": "fixed"
+    },
+    "valid": 0.845703125,
+    "distance_mean": 0.5171857884455766,
+    "concentration": {
+      "0.1": 0.0,
+      "0.25": 0.001953125,
+      "0.5": 0.701171875,
+      "1.0": 0.9296875
+    },
+    "valid_concentration": {
+      "0.1": 0.0,
+      "0.25": 0.001953125,
+      "0.5": 0.701171875,
+      "1.0": 0.845703125
+    },
+    "graph_energy": 0.01291779526713068,
+    "perm_energy": 0.08617058768352448,
+    "orthogonality_max": 4.472875750619263e-14,
+    "seconds": 2.303283249028027
+  }
+}

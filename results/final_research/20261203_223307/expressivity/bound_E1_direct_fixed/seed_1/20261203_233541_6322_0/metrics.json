@@ -1,0 +1,28 @@
+{
+  "spectrum": "unit",
+  "model_type": "direct",
+  "target_strategy": "fixed",
+  "parameters": 374178,
+  "train": {
+    "loss": 0.19118730227152506,
+    "loss_blocked": 0.07706993818283081,
+    "loss_allowed": 0.11411735746595594,
+    "bound": 0.2315035661061605,
+    "zero_loss": 0.581346333026886
+  },
+  "val": {
+    "loss": 0.1878070831298828,
+    "loss_blocked": 0.07363908820682102,
+    "loss_allowed": 0.11416796843210857,
+    "bound": 0.2288970947265625,
+    "zero_loss": 0.5816550850868225
+  },
+  "test": {
+    "loss": 0.2107290161980523,
+    "loss_blocked": 0.08562229077021281,
+    "loss_allowed": 0.1251067320505778,
+    "bound": 0.2311795817481147,
+    "zero_loss": 0.5837758183479309
+  },
+  "bound_holds": true
+}

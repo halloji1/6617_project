@@ -1,0 +1,16 @@
+{
+  "sizes": [
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "batch": 16,
+  "repeats": 15,
+  "warmup": 3,
+  "generator_norm": 1.0,
+  "dt": 0.05,
+  "threads": 1,
+  "seed": 0
+}

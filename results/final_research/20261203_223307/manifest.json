@@ -1,0 +1,721 @@
+{
+  "campaign": "20261203_223307",
+  "updated": "20261203_235824",
+  "pending": [],
+  "runs": [
+    {
+      "run": "distribution/T1_C_fixed/seed_0/20261203_234718_6752_0",
+      "status": "completed",
+      "pid": 6752,
+      "updated": "2026-12-03T23:49:02.052299",
+      "seconds": 103.11630415916443
+    },
+    {
+      "run": "distribution/T1_C_fixed/seed_1/20261203_234902_6752_0",
+      "status": "completed",
+      "pid": 6752,
+      "updated": "2026-12-03T23:50:45.176355",
+      "seconds": 102.67185306549072
+    },
+    {
+      "run": "distribution/T1_C_fixed/seed_2/20261203_235045_6752_0",
+      "status": "completed",
+      "pid": 6752,
+      "updated": "2026-12-03T23:52:26.404179",
+      "seconds": 100.59059619903564
+    },
+    {
+      "run": "expressivity/E1_direct_fixed/seed_0/20261203_224547_4041_0",
+      "status": "completed",
+      "pid": 4041,
+      "updated": "2026-12-03T22:56:23.885644",
+      "seconds": 636.4687030315399
+    },
+    {
+      "run": "expressivity/E1_direct_fixed/seed_1/20261203_224547_4042_0",
+      "status": "completed",
+      "pid": 4042,
+      "updated": "2026-12-03T22:56:13.210635",
+      "seconds": 625.7709970474243
+    },
+    {
+      "run": "expressivity/E1_direct_fixed/seed_2/20261203_225740_4038_0",
+      "status": "completed",
+      "pid": 4038,
+      "updated": "2026-12-03T23:11:16.050651",
+      "seconds": 815.3665080070496
+    },
+    {
+      "run": "expressivity/E1_direct_nearest/seed_0/20261203_224003_3870_0",
+      "status": "completed",
+      "pid": 3870,
+      "updated": "2026-12-03T22:44:48.522139",
+      "seconds": 285.1660270690918
+    },
+    {
+      "run": "expressivity/E2_bracket_distinct_fixed/seed_0/20261203_224547_4037_0",
+      "status": "completed",
+      "pid": 4037,
+      "updated": "2026-12-03T22:56:56.876199",
+      "seconds": 669.4243838787079
+    },
+    {
+      "run": "expressivity/E2_bracket_distinct_fixed/seed_1/20261203_224547_4043_0",
+      "status": "completed",
+      "pid": 4043,
+      "updated": "2026-12-03T22:56:55.478824",
+      "seconds": 668.0113887786865
+    },
+    {
+      "run": "expressivity/E2_bracket_distinct_fixed/seed_2/20261203_231110_4042_0",
+      "status": "completed",
+      "pid": 4042,
+      "updated": "2026-12-03T23:27:14.949390",
+      "seconds": 964.5591459274292
+    },
+    {
+      "run": "expressivity/E2_bracket_distinct_nearest/seed_0/20261203_224003_3867_0",
+      "status": "completed",
+      "pid": 3867,
+      "updated": "2026-12-03T22:45:02.968371",
+      "seconds": 299.61228489875793
+    },
+    {
+      "run": "expressivity/E4_bracket_repeated_fixed/seed_0/20261203_224547_4040_0",
+      "status": "completed",
+      "pid": 4040,
+      "updated": "2026-12-03T22:56:53.271687",
+      "seconds": 665.8502657413483
+    },
+    {
+      "run": "expressivity/E4_bracket_repeated_fixed/seed_1/20261203_224547_4039_0",
+      "status": "completed",
+      "pid": 4039,
+      "updated": "2026-12-03T22:57:07.293839",
+      "seconds": 679.8835871219635
+    },
+    {
+      "run": "expressivity/E4_bracket_repeated_fixed/seed_2/20261203_231116_4038_0",
+      "status": "completed",
+      "pid": 4038,
+      "updated": "2026-12-03T23:27:28.843302",
+      "seconds": 972.5174119472504
+    },
+    {
+      "run": "expressivity/E4_bracket_repeated_nearest/seed_0/20261203_224003_3869_0",
+      "status": "completed",
+      "pid": 3869,
+      "updated": "2026-12-03T22:45:03.349541",
+      "seconds": 299.9934148788452
+    },
+    {
+      "run": "expressivity/E5_hybrid_repeated_fixed/seed_0/20261203_224547_4038_0",
+      "status": "completed",
+      "pid": 4038,
+      "updated": "2026-12-03T22:57:40.268589",
+      "seconds": 712.8499300479889
+    },
+    {
+      "run": "expressivity/E5_hybrid_repeated_fixed/seed_1/20261203_225613_4042_0",
+      "status": "completed",
+      "pid": 4042,
+      "updated": "2026-12-03T23:11:10.071634",
+      "seconds": 896.6764197349548
+    },
+    {
+      "run": "expressivity/E5_hybrid_repeated_fixed/seed_2/20261203_231123_4041_0",
+      "status": "completed",
+      "pid": 4041,
+      "updated": "2026-12-03T23:28:43.190300",
+      "seconds": 1039.0207788944244
+    },
+    {
+      "run": "expressivity/E5_hybrid_repeated_nearest/seed_0/20261203_224003_3868_0",
+      "status": "completed",
+      "pid": 3868,
+      "updated": "2026-12-03T22:45:18.952396",
+      "seconds": 315.5962989330292
+    },
+    {
+      "run": "expressivity/bound_E1_direct_fixed/seed_0/20261203_233540_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:41.338343",
+      "seconds": 0.30139899253845215
+    },
+    {
+      "run": "expressivity/bound_E1_direct_fixed/seed_1/20261203_233541_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:41.812138",
+      "seconds": 0.20406889915466309
+    },
+    {
+      "run": "expressivity/bound_E1_direct_fixed/seed_2/20261203_233541_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:42.300063",
+      "seconds": 0.19574904441833496
+    },
+    {
+      "run": "expressivity/bound_E1_direct_nearest/seed_0/20261203_233550_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:50.612162",
+      "seconds": 0.2259531021118164
+    },
+    {
+      "run": "expressivity/bound_E2_bracket_distinct_fixed/seed_0/20261203_233542_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:42.864423",
+      "seconds": 0.2822258472442627
+    },
+    {
+      "run": "expressivity/bound_E2_bracket_distinct_fixed/seed_1/20261203_233542_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:43.540829",
+      "seconds": 0.2623300552368164
+    },
+    {
+      "run": "expressivity/bound_E2_bracket_distinct_fixed/seed_2/20261203_233543_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:44.112140",
+      "seconds": 0.1725771427154541
+    },
+    {
+      "run": "expressivity/bound_E2_bracket_distinct_nearest/seed_0/20261203_233550_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:51.059953",
+      "seconds": 0.1810469627380371
+    },
+    {
+      "run": "expressivity/bound_E4_bracket_repeated_fixed/seed_0/20261203_233544_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:44.821164",
+      "seconds": 0.19107985496520996
+    },
+    {
+      "run": "expressivity/bound_E4_bracket_repeated_fixed/seed_1/20261203_233544_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:45.550785",
+      "seconds": 0.26160478591918945
+    },
+    {
+      "run": "expressivity/bound_E4_bracket_repeated_fixed/seed_2/20261203_233545_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:46.025846",
+      "seconds": 0.207686185836792
+    },
+    {
+      "run": "expressivity/bound_E4_bracket_repeated_nearest/seed_0/20261203_233551_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:51.679767",
+      "seconds": 0.2326819896697998
+    },
+    {
+      "run": "expressivity/bound_E5_hybrid_repeated_fixed/seed_0/20261203_233546_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:46.684359",
+      "seconds": 0.2512350082397461
+    },
+    {
+      "run": "expressivity/bound_E5_hybrid_repeated_fixed/seed_1/20261203_233546_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:47.371257",
+      "seconds": 0.20296788215637207
+    },
+    {
+      "run": "expressivity/bound_E5_hybrid_repeated_fixed/seed_2/20261203_233547_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:47.811142",
+      "seconds": 0.2098860740661621
+    },
+    {
+      "run": "expressivity/bound_E5_hybrid_repeated_nearest/seed_0/20261203_233551_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:52.251973",
+      "seconds": 0.21929717063903809
+    },
+    {
+      "run": "expressivity/bound_T2_CD_fixed/seed_0/20261203_233552_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:52.784165",
+      "seconds": 0.22955632209777832
+    },
+    {
+      "run": "expressivity/bound_T2_CD_fixed/seed_1/20261203_233552_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:53.531762",
+      "seconds": 0.3395369052886963
+    },
+    {
+      "run": "expressivity/bound_T2_CD_fixed/seed_2/20261203_233553_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:54.203799",
+      "seconds": 0.2552039623260498
+    },
+    {
+      "run": "expressivity/bound_T4_CD_nearest/seed_0/20261203_233554_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:54.805184",
+      "seconds": 0.25506091117858887
+    },
+    {
+      "run": "expressivity/bound_T4_CD_nearest/seed_1/20261203_233554_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:55.474257",
+      "seconds": 0.21391892433166504
+    },
+    {
+      "run": "expressivity/bound_T4_CD_nearest/seed_2/20261203_233555_6322_0",
+      "status": "completed",
+      "pid": 6322,
+      "updated": "2026-12-03T23:35:56.043397",
+      "seconds": 0.2259502410888672
+    },
+    {
+      "run": "integration/T1_C_fixed_test/seed_0/20261203_235457_7081_0",
+      "status": "completed",
+      "pid": 7081,
+      "updated": "2026-12-03T23:55:46.660647",
+      "seconds": 49.201589822769165
+    },
+    {
+      "run": "integration/T1_C_fixed_test/seed_1/20261203_235546_7081_0",
+      "status": "completed",
+      "pid": 7081,
+      "updated": "2026-12-03T23:56:37.185491",
+      "seconds": 50.44900393486023
+    },
+    {
+      "run": "integration/T1_C_fixed_test/seed_2/20261203_235637_7081_0",
+      "status": "completed",
+      "pid": 7081,
+      "updated": "2026-12-03T23:57:29.015305",
+      "seconds": 51.749415159225464
+    },
+    {
+      "run": "integration/scaling/seed_0/20261203_235444_7081_0",
+      "status": "completed",
+      "pid": 7081,
+      "updated": "2026-12-03T23:54:56.820952",
+      "seconds": 12.201894760131836
+    },
+    {
+      "run": "longer/T1_C_fixed_6000/seed_0/20261203_233332_6194_0",
+      "status": "completed",
+      "pid": 6194,
+      "updated": "2026-12-03T23:58:24.723726",
+      "seconds": 1492.3926131725311
+    },
+    {
+      "run": "new_split/T1_C_fixed/seed_0/20261203_233331_6187_0",
+      "status": "completed",
+      "pid": 6187,
+      "updated": "2026-12-03T23:53:41.986382",
+      "seconds": 1209.866024017334
+    },
+    {
+      "run": "new_split/T1_C_fixed/seed_1/20261203_233332_6189_0",
+      "status": "completed",
+      "pid": 6189,
+      "updated": "2026-12-03T23:53:40.827319",
+      "seconds": 1208.591120004654
+    },
+    {
+      "run": "new_split/T1_C_fixed/seed_2/20261203_233332_6192_0",
+      "status": "completed",
+      "pid": 6192,
+      "updated": "2026-12-03T23:53:42.527232",
+      "seconds": 1210.2576279640198
+    },
+    {
+      "run": "new_split/direct_C_fixed/seed_0/20261203_233332_6188_0",
+      "status": "completed",
+      "pid": 6188,
+      "updated": "2026-12-03T23:52:43.888953",
+      "seconds": 1151.6939508914948
+    },
+    {
+      "run": "new_split/direct_C_fixed/seed_1/20261203_233332_6191_0",
+      "status": "completed",
+      "pid": 6191,
+      "updated": "2026-12-03T23:52:45.133731",
+      "seconds": 1152.8983471393585
+    },
+    {
+      "run": "new_split/direct_C_fixed/seed_2/20261203_233332_6190_0",
+      "status": "completed",
+      "pid": 6190,
+      "updated": "2026-12-03T23:52:39.165817",
+      "seconds": 1146.9198293685913
+    },
+    {
+      "run": "projection/E1_direct_fixed/seed_0/20261203_233504_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:35:06.454484",
+      "seconds": 1.5964570045471191
+    },
+    {
+      "run": "projection/E1_direct_fixed/seed_1/20261203_233506_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:35:08.505027",
+      "seconds": 1.7846720218658447
+    },
+    {
+      "run": "projection/E1_direct_fixed/seed_2/20261203_233508_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:35:10.571765",
+      "seconds": 1.6523621082305908
+    },
+    {
+      "run": "projection/T1_C_fixed/seed_0/20261203_233428_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:32.780435",
+      "seconds": 4.298550605773926
+    },
+    {
+      "run": "projection/T1_C_fixed/seed_1/20261203_233432_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:35.960179",
+      "seconds": 2.8593239784240723
+    },
+    {
+      "run": "projection/T1_C_fixed/seed_2/20261203_233436_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:39.059573",
+      "seconds": 2.821397066116333
+    },
+    {
+      "run": "projection/T2_CD_fixed/seed_0/20261203_233447_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:50.244622",
+      "seconds": 2.1103720664978027
+    },
+    {
+      "run": "projection/T2_CD_fixed/seed_1/20261203_233450_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:52.766523",
+      "seconds": 2.254023790359497
+    },
+    {
+      "run": "projection/T2_CD_fixed/seed_2/20261203_233452_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:55.226859",
+      "seconds": 2.084805727005005
+    },
+    {
+      "run": "projection/T4_CD_nearest/seed_0/20261203_233457_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:59.663434",
+      "seconds": 1.8023591041564941
+    },
+    {
+      "run": "projection/T4_CD_nearest/seed_1/20261203_233459_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:35:02.196851",
+      "seconds": 2.239342212677002
+    },
+    {
+      "run": "projection/T4_CD_nearest/seed_2/20261203_233502_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:35:04.512083",
+      "seconds": 1.9287290573120117
+    },
+    {
+      "run": "projection/baselines_data0/seed_0/20261203_233408_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:15.013834",
+      "seconds": 6.508826971054077
+    },
+    {
+      "run": "projection/baselines_data0/seed_1/20261203_233415_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:16.831073",
+      "seconds": 1.1849629878997803
+    },
+    {
+      "run": "projection/baselines_data0/seed_2/20261203_233416_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:18.371141",
+      "seconds": 1.1506340503692627
+    },
+    {
+      "run": "projection/baselines_data1/seed_0/20261203_233418_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:24.981276",
+      "seconds": 6.365983009338379
+    },
+    {
+      "run": "projection/baselines_data1/seed_1/20261203_233425_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:26.532628",
+      "seconds": 1.13897705078125
+    },
+    {
+      "run": "projection/baselines_data1/seed_2/20261203_233426_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:27.907861",
+      "seconds": 0.9473080635070801
+    },
+    {
+      "run": "projection/new_split_T1_C_fixed/seed_0/20261203_235410_7034_0",
+      "status": "completed",
+      "pid": 7034,
+      "updated": "2026-12-03T23:54:11.209195",
+      "seconds": 0.7718081474304199
+    },
+    {
+      "run": "projection/new_split_T1_C_fixed/seed_1/20261203_235411_7034_0",
+      "status": "completed",
+      "pid": 7034,
+      "updated": "2026-12-03T23:54:11.763923",
+      "seconds": 0.482105016708374
+    },
+    {
+      "run": "projection/new_split_T1_C_fixed/seed_2/20261203_235411_7034_0",
+      "status": "completed",
+      "pid": 7034,
+      "updated": "2026-12-03T23:54:12.314637",
+      "seconds": 0.47748303413391113
+    },
+    {
+      "run": "projection/new_split_direct_C_fixed/seed_0/20261203_235412_7034_0",
+      "status": "completed",
+      "pid": 7034,
+      "updated": "2026-12-03T23:54:12.815049",
+      "seconds": 0.42847585678100586
+    },
+    {
+      "run": "projection/new_split_direct_C_fixed/seed_1/20261203_235412_7034_0",
+      "status": "completed",
+      "pid": 7034,
+      "updated": "2026-12-03T23:54:13.322125",
+      "seconds": 0.4321770668029785
+    },
+    {
+      "run": "projection/new_split_direct_C_fixed/seed_2/20261203_235413_7034_0",
+      "status": "completed",
+      "pid": 7034,
+      "updated": "2026-12-03T23:54:13.816099",
+      "seconds": 0.41991662979125977
+    },
+    {
+      "run": "projection/old_n6_final_Q/seed_0/20261203_233439_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:42.137652",
+      "seconds": 2.768355131149292
+    },
+    {
+      "run": "projection/old_n6_final_Q/seed_1/20261203_233442_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:44.922162",
+      "seconds": 2.4970450401306152
+    },
+    {
+      "run": "projection/old_n6_final_Q/seed_2/20261203_233445_6240_0",
+      "status": "completed",
+      "pid": 6240,
+      "updated": "2026-12-03T23:34:47.820247",
+      "seconds": 2.52167010307312
+    },
+    {
+      "run": "reference/old_n6_final_Q/seed_0/20261203_223328_3581_0",
+      "status": "completed",
+      "pid": 3581,
+      "updated": "2026-12-03T22:39:23.257046",
+      "seconds": 354.5495867729187
+    },
+    {
+      "run": "reference/old_n6_final_Q/seed_1/20261203_225707_4039_0",
+      "status": "completed",
+      "pid": 4039,
+      "updated": "2026-12-03T23:12:39.167131",
+      "seconds": 931.6867408752441
+    },
+    {
+      "run": "reference/old_n6_final_Q/seed_2/20261203_232715_4042_0",
+      "status": "completed",
+      "pid": 4042,
+      "updated": "2026-12-03T23:32:46.106875",
+      "seconds": 330.6155550479889
+    },
+    {
+      "run": "signed_targets/T1_C_fixed/seed_0/20261203_223328_3579_0",
+      "status": "completed",
+      "pid": 3579,
+      "updated": "2026-12-03T22:39:17.682493",
+      "seconds": 348.98181319236755
+    },
+    {
+      "run": "signed_targets/T1_C_fixed/seed_1/20261203_225623_4041_0",
+      "status": "completed",
+      "pid": 4041,
+      "updated": "2026-12-03T23:11:23.960622",
+      "seconds": 899.8300452232361
+    },
+    {
+      "run": "signed_targets/T1_C_fixed/seed_2/20261203_231209_4040_0",
+      "status": "completed",
+      "pid": 4040,
+      "updated": "2026-12-03T23:29:06.928430",
+      "seconds": 1017.163850069046
+    },
+    {
+      "run": "signed_targets/T2_CD_fixed/seed_0/20261203_223328_3580_0",
+      "status": "completed",
+      "pid": 3580,
+      "updated": "2026-12-03T22:39:20.948402",
+      "seconds": 352.24723720550537
+    },
+    {
+      "run": "signed_targets/T2_CD_fixed/seed_1/20261203_225653_4040_0",
+      "status": "completed",
+      "pid": 4040,
+      "updated": "2026-12-03T23:12:09.378940",
+      "seconds": 915.8006031513214
+    },
+    {
+      "run": "signed_targets/T2_CD_fixed/seed_2/20261203_231215_4043_0",
+      "status": "completed",
+      "pid": 4043,
+      "updated": "2026-12-03T23:29:09.781474",
+      "seconds": 1014.2368931770325
+    },
+    {
+      "run": "signed_targets/T3_C_nearest/seed_0/20261203_223328_3582_0",
+      "status": "completed",
+      "pid": 3582,
+      "updated": "2026-12-03T22:39:21.687626",
+      "seconds": 352.97934794425964
+    },
+    {
+      "run": "signed_targets/T3_C_nearest/seed_1/20261203_225656_4043_0",
+      "status": "completed",
+      "pid": 4043,
+      "updated": "2026-12-03T23:12:15.121929",
+      "seconds": 917.9738256931305
+    },
+    {
+      "run": "signed_targets/T3_C_nearest/seed_2/20261203_231224_4037_0",
+      "status": "completed",
+      "pid": 4037,
+      "updated": "2026-12-03T23:29:22.253513",
+      "seconds": 1017.5196259021759
+    },
+    {
+      "run": "signed_targets/T4_CD_nearest/seed_0/20261203_223328_3583_0",
+      "status": "completed",
+      "pid": 3583,
+      "updated": "2026-12-03T22:39:25.741552",
+      "seconds": 357.04064321517944
+    },
+    {
+      "run": "signed_targets/T4_CD_nearest/seed_1/20261203_225658_4037_0",
+      "status": "completed",
+      "pid": 4037,
+      "updated": "2026-12-03T23:12:24.314408",
+      "seconds": 925.7546670436859
+    },
+    {
+      "run": "signed_targets/T4_CD_nearest/seed_2/20261203_231240_4039_0",
+      "status": "completed",
+      "pid": 4039,
+      "updated": "2026-12-03T23:29:41.087236",
+      "seconds": 1019.9479937553406
+    },
+    {
+      "run": "signed_targets/path_lengths/seed_0/20261203_223522_3664_0",
+      "status": "completed",
+      "pid": 3664,
+      "updated": "2026-12-03T22:36:13.196216",
+      "seconds": 50.09045600891113
+    },
+    {
+      "run": "stochastic/T1_C_fixed/seed_0/20261203_234314_6406_0",
+      "status": "completed",
+      "pid": 6406,
+      "updated": "2026-12-03T23:44:32.262192",
+      "seconds": 77.22712397575378
+    },
+    {
+      "run": "stochastic/T1_C_fixed/seed_1/20261203_234432_6406_0",
+      "status": "completed",
+      "pid": 6406,
+      "updated": "2026-12-03T23:45:51.108159",
+      "seconds": 78.41548490524292
+    },
+    {
+      "run": "stochastic/T1_C_fixed/seed_2/20261203_234551_6406_0",
+      "status": "completed",
+      "pid": 6406,
+      "updated": "2026-12-03T23:47:10.524392",
+      "seconds": 78.7389988899231
+    },
+    {
+      "run": "stochastic/fairness_random_400_steps/seed_0/20261203_235433_7065_0",
+      "status": "completed",
+      "pid": 7065,
+      "updated": "2026-12-03T23:54:36.622547",
+      "seconds": 2.573820114135742
+    },
+    {
+      "run": "stochastic/fairness_random_400_steps/seed_1/20261203_235436_7065_0",
+      "status": "completed",
+      "pid": 7065,
+      "updated": "2026-12-03T23:54:39.268275",
+      "seconds": 2.5769879817962646
+    },
+    {
+      "run": "stochastic/fairness_random_400_steps/seed_2/20261203_235439_7065_0",
+      "status": "completed",
+      "pid": 7065,
+      "updated": "2026-12-03T23:54:41.880211",
+      "seconds": 2.540029287338257
+    },
+    {
+      "run": "stochastic/mixing_check/seed_0/20261203_233634_6406_0",
+      "status": "completed",
+      "pid": 6406,
+      "updated": "2026-12-03T23:43:12.161592",
+      "seconds": 396.6972258090973
+    }
+  ]
+}

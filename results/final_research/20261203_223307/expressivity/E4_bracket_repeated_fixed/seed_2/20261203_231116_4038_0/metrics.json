@@ -1,0 +1,60 @@
+{
+  "train_seconds_this_session": 971.2944250106812,
+  "train": {
+    "flow_matching_loss": 0.42106857895851135,
+    "loss_by_time_quarter": [
+      0.5802423357963562,
+      0.49241283535957336,
+      0.33581334352493286,
+      0.26113301515579224
+    ],
+    "valid_solution_rate": 0.029296875,
+    "valid_standard_error": 0.007452789970881182,
+    "exact_match_accuracy": 0.009765625,
+    "node_matching_accuracy": 0.2561848958333333,
+    "graph_matching_error": 12.2109375,
+    "endpoint_error": 3.4752124370038397,
+    "signed_permutation_distance": 1.4972663631591783,
+    "max_orthogonality_error": 9.418795907527574e-15,
+    "num_samples": 512,
+    "zero_generator_loss": 0.581346333026886
+  },
+  "val": {
+    "flow_matching_loss": 0.41234058141708374,
+    "loss_by_time_quarter": [
+      0.5874214172363281,
+      0.48542729020118713,
+      0.32709208130836487,
+      0.26334521174430847
+    ],
+    "valid_solution_rate": 0.03515625,
+    "valid_standard_error": 0.01151091331457645,
+    "exact_match_accuracy": 0.00390625,
+    "node_matching_accuracy": 0.23111979166666666,
+    "graph_matching_error": 13.03125,
+    "endpoint_error": 3.4462968690700513,
+    "signed_permutation_distance": 1.5157453238648797,
+    "max_orthogonality_error": 9.061227647352199e-15,
+    "num_samples": 256,
+    "zero_generator_loss": 0.5816550850868225
+  },
+  "test": {
+    "flow_matching_loss": 0.4249557852745056,
+    "loss_by_time_quarter": [
+      0.5763903856277466,
+      0.5244577527046204,
+      0.318445086479187,
+      0.25150182843208313
+    ],
+    "valid_solution_rate": 0.033203125,
+    "valid_standard_error": 0.007918120719155146,
+    "exact_match_accuracy": 0.0078125,
+    "node_matching_accuracy": 0.255859375,
+    "graph_matching_error": 12.5234375,
+    "endpoint_error": 3.430242017368564,
+    "signed_permutation_distance": 1.4998845352608463,
+    "max_orthogonality_error": 1.0253453028820054e-14,
+    "num_samples": 512,
+    "zero_generator_loss": 0.5837758183479309
+  }
+}

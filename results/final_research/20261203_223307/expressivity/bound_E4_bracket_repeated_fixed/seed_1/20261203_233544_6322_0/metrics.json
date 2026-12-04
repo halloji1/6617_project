@@ -1,0 +1,28 @@
+{
+  "spectrum": "repeated",
+  "model_type": "double_bracket",
+  "target_strategy": "fixed",
+  "parameters": 374178,
+  "train": {
+    "loss": 0.4218466546800401,
+    "loss_blocked": 0.2315035661061605,
+    "loss_allowed": 0.19034308857387966,
+    "bound": 0.2315035661061605,
+    "zero_loss": 0.581346333026886
+  },
+  "val": {
+    "loss": 0.4135172102186415,
+    "loss_blocked": 0.2288970947265625,
+    "loss_allowed": 0.18462008900112575,
+    "bound": 0.2288970947265625,
+    "zero_loss": 0.5816550850868225
+  },
+  "test": {
+    "loss": 0.42672981156243217,
+    "loss_blocked": 0.2311795817481147,
+    "loss_allowed": 0.1955502430597941,
+    "bound": 0.2311795817481147,
+    "zero_loss": 0.5837758183479309
+  },
+  "bound_holds": true
+}

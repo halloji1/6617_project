@@ -1,0 +1,60 @@
+{
+  "train_seconds_this_session": 1209.6010601520538,
+  "train": {
+    "flow_matching_loss": 0.17778372764587402,
+    "loss_by_time_quarter": [
+      0.3545933663845062,
+      0.17934255301952362,
+      0.06265860050916672,
+      0.10326873511075974
+    ],
+    "valid_solution_rate": 0.345703125,
+    "valid_standard_error": 0.02101861499943796,
+    "exact_match_accuracy": 0.166015625,
+    "node_matching_accuracy": 0.5589192708333334,
+    "graph_matching_error": 6.6875,
+    "endpoint_error": 2.379456932950339,
+    "signed_permutation_distance": 0.7970571548413823,
+    "max_orthogonality_error": 9.979469907841227e-15,
+    "num_samples": 512,
+    "zero_generator_loss": 0.5785585045814514
+  },
+  "val": {
+    "flow_matching_loss": 0.16515842080116272,
+    "loss_by_time_quarter": [
+      0.3325103521347046,
+      0.18277089297771454,
+      0.0604667104780674,
+      0.10796192288398743
+    ],
+    "valid_solution_rate": 0.3125,
+    "valid_standard_error": 0.028969525340217434,
+    "exact_match_accuracy": 0.14453125,
+    "node_matching_accuracy": 0.5423177083333334,
+    "graph_matching_error": 6.734375,
+    "endpoint_error": 2.4061668377581418,
+    "signed_permutation_distance": 0.8510485482652497,
+    "max_orthogonality_error": 8.064338401188674e-15,
+    "num_samples": 256,
+    "zero_generator_loss": 0.586644172668457
+  },
+  "test": {
+    "flow_matching_loss": 0.18725915253162384,
+    "loss_by_time_quarter": [
+      0.35823267698287964,
+      0.18931585550308228,
+      0.07039039582014084,
+      0.10853521525859833
+    ],
+    "valid_solution_rate": 0.259765625,
+    "valid_standard_error": 0.019379407012319532,
+    "exact_match_accuracy": 0.107421875,
+    "node_matching_accuracy": 0.5172526041666666,
+    "graph_matching_error": 7.484375,
+    "endpoint_error": 2.5042990520797828,
+    "signed_permutation_distance": 0.8766218016117445,
+    "max_orthogonality_error": 8.545518653219693e-15,
+    "num_samples": 512,
+    "zero_generator_loss": 0.5844029188156128
+  }
+}

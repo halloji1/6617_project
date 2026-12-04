@@ -10,7 +10,17 @@ The project addresses three questions from the course handout:
 2. Can we design stochastic orthogonal dynamics whose terminal distribution concentrates near permutation matrices?
 3. How can we efficiently integrate these dynamics while preserving their geometric structure?
 
-We first implement the original Model A and study its expressivity through ablation. We then add two lightweight extensions: stochastic energy-guided refinement and structure-preserving numerical integration. Both extensions reuse the trained model and require no additional neural network training.
+We implement the original Model A, study its expressivity through ablation, and extend it with deterministic/stochastic energy-based refinement and structure-preserving numerical integration. The refinement and integration experiments reuse trained checkpoints.
+
+**Current status (December 2026):** the learning-diagnostics and final-research campaigns are complete. All three course questions have theoretical answers and experimental evidence. On the main six-node benchmark, Model A alone solves 29.49% of test pairs, compared with 69.92% for non-learned feature matching. Model A followed by 200 steps of energy descent solves 84.31%, compared with 37.50% for the same descent from random orthogonal initialization. The central empirical finding is that the learned flow is more useful as an initialization for subsequent manifold optimization than as a standalone solver.
+
+- Mathematical background and Model A: Sections 1–2.
+- Theory and experimental design for Questions 1–3: Sections 3–5.
+- Data, implementation and learning diagnostics: Sections 6–10.
+- Completed campaign results, recommended configuration and limitations: Section 11.
+- Remaining experiments and report-writing To Do: Section 12.
+
+For a quick start, install the repository dependencies, run `python main.py`, and run `pytest -q`. The campaign reports contain the full reproduction commands.
 
 ## 1. Mathematical Background
 
@@ -259,7 +269,7 @@ The right-hand side has integral zero by conservation of total probability. By t
 
 This gives a sufficient condition, not a guarantee for arbitrary singular probability paths or finite neural networks. An additional numerical issue is that small nonzero spectral gaps amplify the inverse operator, potentially making learning poorly conditioned.
 
-### 3.4 Experiment 0: Model A and expressivity ablation
+### 3.4 Experiment 0: Model A and expressivity ablation (completed)
 
 Train the original Model A and compare its generator parameterization against simpler alternatives using identical graph data, loss, optimizer, training budget, and inference procedure.
 
@@ -353,7 +363,7 @@ $$
 
 where $Z_k$ is a standard Gaussian in the skew-symmetric Lie algebra, e.g. $Z_k=(H-H^\top)/2$ for a matrix $H$ with independent standard-normal entries. Every step preserves orthogonality in exact arithmetic. This is a numerical approximation to the diffusion, not an exact Gibbs sampler at finite step size.
 
-### 4.4 Experiment 1: Stochastic concentration
+### 4.4 Experiment 1: Stochastic concentration (completed)
 
 Reuse the same trained M3 model and initial endpoint matrices across all refinement methods.
 
@@ -432,7 +442,7 @@ Each factor is a Givens rotation and updates only two columns of $Q$. Retaining 
 
 The rotation application cost is $O(kn)$ rather than the typical $O(n^3)$ dense matrix exponential cost. This excludes dense network evaluation and Top-K selection, which still incur costs. The method also introduces splitting error and, for Top-K, truncation error. It preserves orthogonality but may sacrifice solution quality. Use it as a lightweight additional variant of the same integration experiment, not a separate trained model.
 
-### 5.3 Experiment 2: Integration benchmark
+### 5.3 Experiment 2: Integration benchmark (completed)
 
 Use the same trained M3 model and the same initial states for all integrators. Disable stochastic refinement for the main ODE comparison.
 
@@ -460,30 +470,31 @@ For a separate inexpensive numerical benchmark within this experiment, use rando
 
 No external dataset is required. Generate undirected Erdős–Rényi graphs $A\sim G(n,p)$ without self-loops, sample $P$ uniformly from $\mathcal P_n$, and construct $B=PAP^\top$.
 
-Start with $n=8$ and use $n=16$ as an optional scaling check. Use fixed-size models for each graph size. Split base graphs before constructing relabeled pairs to reduce leakage; keep the same split across all model variants.
+Use fixed-size models for each graph size. The completed main experiments use $n=6$, with $n=4$ for initial diagnostics and a limited $n=8$ unique-solution diagnostic. Split base graphs by isomorphism class before constructing relabeled pairs, and keep the same split across comparable models. The main test set contains 512 pairs from 27 graph structures; an additional six-node split contains 30 test structures.
 
 For multi-solution evaluation, include a small set of symmetric graphs (e.g. cycle graphs) and enumerate their valid correspondences by brute force for small $n$ or an exact graph-isomorphism routine. If $P$ is sampled uniformly and independently of $A$, its conditional distribution given $(A,B)$ is uniform over the valid correspondences. To test this explicitly, include graph pairs with multiple valid training labels and reserve distinct held-out base graphs for testing. Avoid using test pairs to tune hyperparameters.
 
-### 6.2 Suggested initial settings
+### 6.2 Reference experimental configuration
 
-These settings are starting points, not course requirements or validated hyperparameters.
+The following is a summary of the recommended completed six-node configuration (`signed_targets/T1_C_fixed`). It is not a replacement for the saved run configuration.
 
-| Parameter | Initial setting |
+| Parameter | Reference setting |
 |---|---|
-| Graph size | 8; optionally 16 |
-| Edge probability | 0.5 |
-| Train / validation / test pairs | 20,000 / 2,000 / 2,000 |
+| Graph size | 6 |
+| Conditioning | Structural matching cost C only (see Section 11.2) |
+| Generator | Hybrid double-bracket + residual |
+| Symmetric head input | X-conditioned |
+| Target strategy | Fixed signed permutation |
+| Spectrum | Distinct eigenvalues |
 | MLP hidden width | 256 |
-| MLP depth | 3 hidden layers |
-| Batch size | 128 |
-| Optimizer | AdamW |
-| Learning rate | $10^{-3}$ |
-| Training budget | 100 epochs maximum, validation-based checkpoint selection |
-| Default integration steps | 50 |
-| Random seeds | 3 |
-| Samples per selected multi-solution condition | 1,000 |
+| Labels | Fresh random labels in each batch |
+| Training budget | 3,000 epochs |
+| Training seeds | 3 |
+| Test set | 512 graph pairs / 27 graph structures |
+| Learned-flow integration | 20 exponential Euler steps |
+| Recommended optimization refinement | 200 deterministic energy-descent steps |
 
-Use a smaller dataset and fewer epochs for smoke tests. Precompute or cache geometry targets if matrix logarithms become a bottleneck. Check that sampled generators reconstruct the relative rotation and that interpolation endpoints match the signed targets.
+Use the run-level `config.json` for the exact optimizer, batch size, data generation parameters, energy normalization/weight, refinement step size, and random seeds. The original suggested budgets were exploratory, not the settings of the completed campaign. Use the smaller `main.py` example for smoke testing. Select new hyperparameters on validation data, not the legacy test set.
 
 ### 6.3 Metrics
 
@@ -503,9 +514,9 @@ Use a smaller dataset and fewer epochs for smoke tests. Precompute or cache geom
 
 For multi-solution graphs, exact label accuracy can underestimate actual correctness. Valid solution rate is the primary discrete quality metric. Compute total variation distance over all observed/target permutations, including probability assigned to invalid outputs. Report means and variability across independent training seeds where applicable.
 
-As a simple external baseline, optionally compare a direct MLP predicting assignment scores followed by Hungarian decoding, and report an exact graph-isomorphism solver as a validity/runtime reference if available. The project is a study of generative dynamics, not a claim to outperform classical graph-isomorphism algorithms.
+The completed experiments include non-learned Hungarian matching on structural cost C, random compatible assignments, Direct FM and an exact uniform sampler on small multi-solution graphs. A direct supervised assignment network and a general exact graph-isomorphism solver remain possible additional references. The project studies generative dynamics; exceeding the simple feature-matching baseline does not establish superiority over classical graph-isomorphism algorithms in general.
 
-## 7. Proposed Repository Structure
+## 7. Repository Structure
 
 ```text
 project/
@@ -514,6 +525,9 @@ project/
 ├── data.py            # graph generation and splits
 ├── geometry.py        # SO(n), logarithm, interpolation, discrete recovery
 ├── models.py          # direct, pure double-bracket, and hybrid generators
+├── features.py        # graph matching features
+├── losses.py          # flow matching and auxiliary losses
+├── main.py            # minimal executable example
 ├── energy.py          # graph and permutation energy functions
 ├── integrators.py     # Euler, exponential, Cayley, Langevin, optional Givens
 ├── pipeline.py        # explicit training and sampling loops
@@ -521,33 +535,314 @@ project/
 ├── experiments/
 │   ├── expressivity.py
 │   ├── stochastic.py
-│   └── integration.py
+│   ├── integration.py
+│   └── ...             # diagnostic and campaign-specific scripts
 ├── tests/
 └── results/
+    ├── learning_diagnostics/
+    └── final_research/
+        └── 20261203_223307/
 ```
 
-Use plain PyTorch, NumPy and SciPy; NetworkX is optional for graph enumeration and Matplotlib for plotting. Keep the model definitions independent of the training pipeline. The structure and dependencies above are proposed, not a description of an existing implementation.
+Use plain PyTorch, NumPy and SciPy; NetworkX is optional for graph enumeration and Matplotlib for plotting. Keep the model definitions independent of the training pipeline. The tree is a logical overview rather than an exhaustive listing of the current repository. Refer to the campaign analysis for exact script names and commands.
 
 ## 8. Implementation Checklist
 
-- [ ] Generate graph pairs and validate permutation labels.
-- [ ] Implement Haar sampling on $SO(n)$, signed targets, skew matrix logarithm and geodesic interpolation.
-- [ ] Test reconstruction, orthogonality, determinant preservation and Hungarian recovery.
-- [ ] Train original Model A and evaluate discrete validity and multi-solution distributions.
-- [ ] **Q1:** document the expressivity proof and run residual/spectrum ablations, including the loss lower bound.
-- [ ] **Q2:** implement the energy function and Langevin refinement; measure pre-projection concentration and compare deterministic versus stochastic refinement.
-- [ ] **Q3:** implement and compare Euler, exponential and Cayley integrators; add sparse Givens if feasible.
-- [ ] Report controlled experimental results, runtime, limitations and failed hypotheses.
+- [x] Generate synthetic graph pairs and validate permutation labels.
+- [x] Implement SO(n) sampling, signed targets, skew matrix logarithm and interpolation.
+- [x] Test reconstruction, orthogonality, determinant preservation and Hungarian recovery.
+- [x] Train Model A, diagnose weak graph conditioning and evaluate structural input features.
+- [x] **Q1:** establish the expressivity results; run residual, spectral and sign-symmetry ablations.
+- [x] **Q2:** implement deterministic and stochastic energy refinement; study concentration and multi-solution generation.
+- [x] **Q3:** compare Euler, exponential, Cayley, full Givens and sparse Givens integration.
+- [x] Preserve previous experimental results and save configurations, checkpoints, logs and summaries for the new campaign.
+- [ ] Complete the focused final controls in Section 12 and prepare the course report.
 
-## 9. Expected Deliverables
+## 9. Course Question Completion
 
-| Course question | Theoretical answer | Experimental evidence |
+| Course question | Theoretical answer | Completed empirical evidence |
 |---|---|---|
-| Q1: Probability-path expressivity | Tangent-space surjectivity, spectral conditions, continuity equation and regularity requirements | Generator ablation, structural loss bound, conditional distribution accuracy |
-| Q2: Stochastic concentration | Orthogonal Langevin dynamics, zero-energy set and low-temperature Gibbs concentration | Finite-time concentration before projection, validity and diversity after projection |
-| Q3: Efficient integration | Orthogonality preservation, local approximation and computational cost | Accuracy, stability and runtime benchmark across step sizes and matrix sizes |
+| Q1: Probability-path expressivity | Tangent-space surjectivity, spectral conditions, continuity equation and equivariance | Direct/pure/hybrid ablations, repeated-spectrum error bound and sign-target experiments |
+| Q2: Stochastic concentration | Orthogonal Langevin dynamics, zero-energy set and low-temperature Gibbs concentration | Deterministic and noisy refinement, temperature and mixing experiments, endpoint quality and solution distributions |
+| Q3: Efficient integration | Orthogonality preservation, local approximation and computational cost | Step-size and runtime benchmarks, full/sparse Givens comparison |
 
-The core contribution is a unified study of whether the flow can be represented, whether its stochastic extension can concentrate near combinatorial solutions, and how the dynamics can be integrated efficiently. All results are to be established by the proposed experiments; no empirical advantage is claimed in advance.
+The core course experiments are complete according to the campaign report. Remaining work is focused on strengthening comparisons, reproducing selected results and writing the report, rather than adding another broad set of experiments.
+
+## 10. Learning Diagnostics
+
+This section records the first campaign (learning diagnostics), which preceded the course experiments in Sections 3–5. Keep these results as historical baselines.
+
+**What was observed.** No implementation bug was found in the diagnostic checks. The original model barely responded to graph conditioning, consistent with its low matching scores. On the first four-node task, swapping in the wrong graphs changed its loss from 0.617 to 0.623 and its valid rate from 17.4% to 16.0%. Random guessing gets 16.9% there.
+
+**What was checked.**
+
+| Check | Result |
+|---|---|
+| Feed in the true generator | 100% correct |
+| Learn one fixed graph pair (3 examples) | 92–94% valid from new starts |
+| Loss on 64 fixed training paths | 0.91 down to 0.001 |
+
+**What helped.** These are six-node graphs. No graph structure appears in both training and test. Each row is the mean and standard deviation over 3 seeds, on the same 512 test pairs (27 structures).
+
+| Method | Valid on test |
+|---|---|
+| Random guess | 0.5% |
+| Zero generator | 0.2% |
+| Model A, original inputs | 1.2 ± 0.5% |
+| + matching features C | 4.9 ± 0.9% |
+| + C and the residual D | 4.7 ± 0.3% |
+| + C, D and both extra losses | 5.9 ± 0.7% |
+| + C, D, bracket head sees Q | 10.1 ± 0.4% |
+| + C, D, double width | 15.5 ± 2.4% |
+| Direct model, C, D, same size as the row above | 11.1 ± 1.1% |
+| Model A, C, D, double width, twice as long | 29.3 ± 1.3% |
+| Same, bracket head sees Q | 34.3 ± 2.0% |
+| Same, original inputs | 1.8 ± 0.3% |
+| **Hungarian matching on C, no learning** | **69.9%** |
+
+All learned rows use new random labels in every batch. Without them, the "C and D" model gets 1.3%.
+
+**Bottom line.** With matching features, a wider network and longer training, Model A learns to use the graphs, but it still loses to simple matching on C. This finding motivated the second campaign and its refinement experiments.
+
+**Limits.** The initial eight-node unique-solution experiment achieved 0% valid solutions; this is not a general result for all eight-node settings. The 512 test pairs cover only 27 structures. The best model was still improving when training stopped.
+
+Reproduce (about 1 hour on 8 cores; the plots also need `matplotlib`):
+
+```bash
+python experiments/diagnostics.py
+python experiments/baselines.py
+python experiments/model_comparison.py
+python experiments/improvements.py
+python experiments/summarize.py
+```
+
+Finished runs are skipped. **Do not delete or overwrite `results/learning_diagnostics/runs`.** These are historical commands. For a fresh reproduction, use an independent output directory or a separate working copy configured to write new results. Check the script options before running.
+
+## 11. Final Research Campaign
+
+**Campaign:** [`results/final_research/20261203_223307/`](results/final_research/20261203_223307/).
+
+Start with [`analysis.md`](results/final_research/20261203_223307/analysis.md) for the detailed theory, experiment results and reproduction commands, and [`summary.csv`](results/final_research/20261203_223307/summary.csv) for the aggregate metrics. The campaign report records 102 completed runs (none failed), 38 training runs with checkpoints, and 59 passing tests. The 82 rows in the aggregate CSV summarize configurations and evaluation groups, not individual runs.
+
+Unless stated otherwise, the tables below use the legacy six-node test set of 512 pairs from 27 graph structures. Learned results with three seeds are reported as mean ± between-seed standard deviation (in percentage points for validity). This variability does not capture uncertainty across underlying graph structures. Values are rounded from the campaign summary; additional observations explicitly identified as campaign-report findings require the associated run-level files for verification.
+
+### 11.1 Main result: learned initialization for manifold optimization
+
+The learned flow alone is a weak graph solver. Its endpoint is nevertheless a useful continuous starting state for energy-based refinement.
+
+| Method | Valid solutions (%) | Signed permutation distance (lower is better) |
+|---|---:|---:|
+| Random orthogonal start, projected | 0.20 | 1.9065 |
+| Random start + deterministic refinement | 37.50 | 0.6542 |
+| Random start + stochastic refinement | 59.11 ± 2.15 | 1.2835 |
+| Hungarian matching on C (no learning) | 69.92 | — |
+| Model A (C-only, fixed sign) | 29.49 ± 1.55 | 0.8203 |
+| Model A + feature mask | 69.92 ± 0.85 | — |
+| **Model A + deterministic refinement** | **84.31 ± 0.69** | **0.1479** |
+| Model A + stochastic refinement | 85.61 ± 1.19 | 0.6612 |
+
+Deterministic refinement uses 200 steps in the main comparison (campaign report). Increasing random-start descent to 800 steps reaches only 38.7%, also reported in the detailed campaign rather than the aggregate CSV. With 200 steps, learned initialization improves validity by 46.81 percentage points relative to random initialization, and the complete learned-plus-refinement method exceeds the simple Hungarian-on-C baseline by 14.39 points.
+
+These comparisons support the value of learned initialization relative to random initialization. They do not establish that it is better than a strong classical initialization followed by the same optimization budget, or that it is better than an exact graph-isomorphism algorithm. Those are important distinctions for the final report.
+
+### 11.2 Graph conditioning and target selection
+
+The structural input uses inexpensive graph-invariant node features. For an adjacency matrix $A$, let
+
+$$
+d=A\mathbf{1},\qquad F(A)=[d,Ad,A^2d].
+$$
+
+The structural matching cost and state-dependent mismatch are
+
+$$
+C_{ij}=\|F(B)_i-F(A)_j\|^2,\qquad
+D(Q,A,B)=B-(Q\odot Q)A(Q\odot Q)^\top.
+$$
+
+Rows of C correspond to graph B, and columns to graph A. These are the conceptual feature definitions; see the saved configuration and `features.py` for actual normalization. C is the recommended input. D is an optional additional feature, not the residual generator $R_\theta$.
+
+| Configuration | Valid solutions (%) | FM loss | Endpoint distance |
+|---|---:|---:|---:|
+| C-only, fixed sign (T1) | 29.49 ± 1.55 | 0.1926 | 0.8203 |
+| C+D, fixed sign (T2) | 29.30 ± 1.28 | 0.1897 | 0.8130 |
+| C-only, nearest sign (T3) | 6.45 ± 1.03 | 0.2017 | 1.5257 |
+| C+D, nearest sign (T4) | 6.32 ± 0.98 | 0.2014 | 1.5973 |
+| Q-conditioned bracket, C+D, fixed sign | 34.31 ± 2.00 | 0.1791 | 0.7389 |
+| C-only, fixed sign, 6,000 epochs (one seed) | 40.63 | 0.1561 | 0.7205 |
+
+The fixed-sign target is the convention in Section 2.1. The nearest-sign alternative chooses a diagonal sign matrix to minimize the chordal distance:
+
+$$
+D^*=\underset{D}{\arg\min}\;\|Q_0-PD\|_F^2,
+\qquad D_{ii}\in\{-1,1\},\quad \det D=\det P.
+$$
+
+This is a change in the source-target coupling, not a change in the desired ordinary permutation label. The campaign reports paths approximately 26% shorter, but the matching rate falls to about 6%. Shorter individual paths therefore do not guarantee easier learning of the marginal velocity field. A more complex target-selection boundary is a possible explanation, not an established cause. Raw FM losses across target strategies should not be interpreted as directly comparable measures of learning quality.
+
+Other findings:
+
+- C-only and C+D perform similarly in the tested final configuration. Prefer C-only for simplicity.
+- The Q-conditioned bracket head improves standalone matching but changes the original X-conditioned parameterization; its refinement performance remains untested in this campaign.
+- The 6,000-epoch result is promising but based on one seed. Whether longer training improves the *refined* result enough to justify the cost is unknown.
+- Feature masking increases validity without demonstrating additional learned ranking information. On the original split, hard-masked Model A and Hungarian on C both reach 69.92%; uniform random compatible assignment reaches 69.53%. On the new split, hard-masked Model A reaches 81.51%, versus 81.64% for Hungarian on C. The campaign also reports 35.3% versus 38.8% for learned versus random allowed assignments on ambiguous cases. Do not attribute the full mask-induced gain to the neural network.
+
+### 11.3 Question 1 — expressivity and sign symmetry
+
+The results below use fixed-sign targets and three training seeds. The distinct hybrid reference is T2, with C+D conditioning.
+
+| Generator | Spectrum | Valid solutions (%) | FM loss |
+|---|---|---:|---:|
+| Direct FM | N/A | 25.07 ± 2.78 | 0.2131 |
+| Pure double-bracket | Distinct | 6.51 ± 0.63 | 0.4363 |
+| Pure double-bracket | Repeated | 3.65 ± 0.56 | 0.4260 |
+| Hybrid Model A | Distinct | **29.30 ± 1.28** | **0.1897** |
+| Hybrid Model A | Repeated | 26.11 ± 0.81 | 0.1953 |
+
+The campaign reports that the repeated-spectrum pure model has blocked-direction error 0.2312, exactly the structural bound in the corresponding normalization. The residual can represent these missing directions. This concerns the generator on SO(n); the double-bracket operator still spans the tangent space of the isospectral orbit, as established in Section 3.
+
+The X-conditioned pure bracket also obeys the sign equivariance in Section 3.1. Fixed-sign paths need not respect it. Nearest-sign coupling can respect this symmetry away from ties and problematic logarithm branches. In the nearest-sign experiment (one seed per row):
+
+| Model | Spectrum | FM loss |
+|---|---|---:|
+| Pure double-bracket | Distinct | 0.2009 |
+| Pure double-bracket | Repeated | 0.1925 |
+| Hybrid | Repeated | 0.1952 |
+
+The repeated-spectrum pure and hybrid losses are close under the same nearest-sign target distribution, supporting the importance of symmetry compatibility. However, their discrete success rates remain low, and these single-seed comparisons are preliminary. The observed advantage of hybrid over Direct FM under fixed-sign targets is empirical and specific to these configurations, not a theorem of superior learning or sample efficiency.
+
+**Answer to Q1:** sufficiently regular positive probability paths on the compact isospectral orbit admit a double-bracket representation under the conditions in Section 3. On the lifted orthogonal group, spectral gaps and state-representation equivariance additionally restrict the generator. Pointwise expressivity is not a guarantee of successful finite-network learning.
+
+### 11.4 Question 2 — energy refinement and conditional distributions
+
+The deterministic and stochastic refinement procedures use the projected energy gradient in Section 4. The experimental energy convention described during the campaign uses size-normalized graph and permutation terms:
+
+$$
+E_c(Q)=\frac{1}{n^2}\|B-M(Q)AM(Q)^\top\|_F^2
++\beta\left(1-\frac1n\sum_{ij}Q_{ij}^4\right).
+$$
+
+These positive rescalings preserve the zero-energy set for positive $\beta$, but alter gradient and temperature scales. Use the exact saved run settings when reproducing results. With $G_c(Q)=\mathrm{skew}(Q^\top\nabla_Q E_c(Q))$, the deterministic update is $Q_{k+1}=Q_k\exp(-hG_c(Q_k))$; the stochastic update adds the skew Gaussian increment in Section 4.3.
+
+The main results are in Section 11.1. Random-start noise improves validity (37.50% to 59.11%), while fixed-temperature noise leaves the continuous endpoints further from signed permutations than deterministic descent. The learned-start stochastic result (85.61%) is only modestly higher than the deterministic result (84.31%), with worse continuous endpoint distance. The campaign reports slow equilibration on a three-node problem at temperature 0.05 (until about time 150) and improved terminal concentration with annealing. The detailed temperature/time traces are required to quantify these observations.
+
+#### Conditional distribution benchmark
+
+The aggregate CSV records a separate set of 24 test conditions from 24 graph structures and three seeds. These results must not be compared directly with the full 512-pair benchmark. Coverage and total variation (TV) distance refer to the target solution distribution; TV includes invalid output probability.
+
+| Method | Valid (%) | Coverage (%) | TV distance |
+|---|---:|---:|---:|
+| Random permutations | 0.94 | 75.69 | 0.9906 |
+| Uniform random compatible assignments | 57.11 | 98.61 | 0.4387 |
+| Hungarian on C | 50.00 | 10.76 | 0.8924 |
+| Model A | 31.22 | 99.19 | 0.6886 |
+| Model A + feature mask | 57.16 | 99.19 | 0.4531 |
+| **Model A + Langevin refinement** | **91.16** | **100.00** | **0.1211** |
+| Exact uniform sampler | 100.00 | 100.00 | 0.0261 |
+
+The exact uniform sampler's nonzero empirical TV is consistent with finite-sample estimation error. The refined learned model substantially improves validity and distributional fidelity over the tested non-exact baselines. Coverage alone would miss the large invalid probability of some methods. Confirm the number of draws per condition and the precise target distribution using the run-level configurations before reporting sample-budget comparisons.
+
+**Answer to Q2:** orthogonal Langevin dynamics with the proposed energy have a low-temperature Gibbs concentration property around valid signed permutations. The finite-time experiments support a trade-off between stochastic exploration, terminal concentration and mixing time. A finite-step discretization or annealing schedule is not guaranteed to sample the Gibbs law exactly, and uniformity over valid solutions is not implied by the concentration proof.
+
+### 11.5 Question 3 — efficient, geometry-preserving integration
+
+The following results use the same frozen T1 model and 20 learned-flow integration steps, without refinement.
+
+| Integrator | Valid solutions (%) | Orthogonality error | Reported runtime (s) |
+|---|---:|---:|---:|
+| Euler | 29.69 | 8.60e-1 | 0.1511 |
+| Exponential Euler | 29.49 | 9.02e-15 | 0.1662 |
+| Cayley | 29.30 | 6.01e-15 | 0.1591 |
+| Full Givens | 29.49 | 6.45e-15 | 0.1837 |
+| Top-5 Givens | 21.35 | 3.81e-15 | 0.1700 |
+
+The runtime column preserves the reported timing scale of this benchmark; consult the run metadata for batch and timing details before converting it to per-sample latency. From 20 to 100 steps, exponential integration improves standalone validity from 29.49% to 30.21%. Full Givens and Cayley have comparable matching results. The campaign reports first-order convergence of the untruncated schemes. Euler's similar discrete score at 20 steps does not offset its large violation of the orthogonality constraint.
+
+Cayley gives a 1.04–1.08x speedup in the six-node end-to-end learned-flow benchmark across 5–100 steps (roughly 4–7% less elapsed time). The campaign separately reports 3–3.5x acceleration in the integrator-only benchmark on the tested machine; that number is not an end-to-end speedup and its detailed timings are outside the aggregate CSV. Dense Cayley and matrix exponential both have typical cubic cost. Full learned-plus-refinement latency has not yet been benchmarked with Cayley refinement.
+
+Top-5 Givens reaches only 22.01% at 100 steps. Reducing step size while retaining a fixed sparse truncation does not generally recover the original dense flow: the truncation changes the vector field, even though orthogonality is preserved. This is a truncation-error limitation, not a claim that all sparse integrators fail to converge.
+
+**Answer to Q3:** structure-preserving integrators maintain orthogonality at numerical precision and can preserve matching quality at moderate step counts. Cayley is a practical alternative to matrix exponentials, but actual speedup depends on matrix dimension, implementation and the fraction of time spent in the network. Sparse rotations require an accuracy-cost trade-off.
+
+### 11.6 Recommended configurations
+
+| Purpose | Configuration |
+|---|---|
+| Course reference | Original X-conditioned hybrid Model A, distinct spectrum, C-only inputs, fixed-sign targets, width 256, 3,000 epochs (`T1_C_fixed`) |
+| Single-sample optimization | T1 followed by 200 steps of deterministic energy descent, then ordinary signed Hungarian projection (84.31% valid) |
+| Stochastic generation | T1 followed by Langevin refinement; use the saved temperature/schedule for the relevant experiment (85.61% on the main benchmark; 91.16% on the separate multi-solution benchmark) |
+| Integration alternative | Cayley for the learned flow; keep exponential updates as the tested reference for full refinement until an end-to-end comparison is complete |
+
+The recommended optimization pipeline is
+
+```text
+Haar SO(n) initialization
+    -> conditional double-bracket flow matching (20 steps)
+    -> continuous learned endpoint
+    -> deterministic manifold energy descent (200 steps)
+    -> Hungarian projection on absolute matrix entries
+    -> verify B = P A P^T
+```
+
+A stochastic refinement is an alternative for distributional generation. Do not substitute a feature mask, a Q-conditioned bracket, a longer training budget or a different temperature without explicitly recording the resulting variant. These defaults are research recommendations, not changes to the repository's original `main.py` default.
+
+### 11.7 Limitations and reproducibility
+
+- The main graph task is small ($n=6$). The original test set has 27 graph types, the new split 30, and pair-level or seed-level statistics do not fully capture structural generalization. The validation/test gap may largely reflect graph composition (campaign report); retain graph-level uncertainty estimates.
+- The original eight-node unique-solution diagnostic failed. Scaling the final refined method remains open.
+- Some sign-symmetry experiments and the 6,000-epoch configuration have only one seed. Do not interpret them as statistically robust findings.
+- The advantage over random-start refinement is well supported by these experiments. The advantage over classical-start refinement and the specific contribution of the double-bracket structure to initialization quality remain open.
+- The reported results do not establish superiority over exact graph matching, uniform sampling methods or all classical optimization baselines. Include computational budgets and runtimes in comparisons.
+- The aggregate CSV does not contain all run-level configurations, path lengths, convergence curves, blocked-direction errors or mixing-time traces. Use the full campaign files to support those claims.
+
+Preserve both completed campaigns:
+
+```text
+results/
+├── learning_diagnostics/          # historical campaign; read-only
+└── final_research/
+    ├── 20261203_223307/           # completed campaign; read-only
+    └── <new_campaign_id>/         # future work; independent outputs
+```
+
+Use the existing campaign's `analysis.md` for rerun and resume commands. The report records that the 74 previous files retained their fingerprints, all 59 tests passed, and original Model A outputs were unchanged with identical weights and inputs. These are reported checks, not a guarantee that future changes will preserve them.
+
+## 12. To Do — Final Controls and Report
+
+All three required course questions have been addressed. The remaining work should be deliberately small: validate the central initialization claim, confirm selected configurations, and finish the report. Do not launch another broad hyperparameter sweep.
+
+### P0 — essential final comparisons (reuse existing checkpoints)
+
+- [ ] **Classical initialization + refinement.** Compare the learned endpoint with (a) a perturbed signed Hungarian-on-C solution and (b) a continuous feature-score matrix projected to SO(n) via SVD with determinant correction. Use validation-selected perturbations and the same energy, step count and decoder. Include classical matching without refinement and Haar initialization. A signed permutation is a stationary point of the squared-entry energy even if it is invalid, so also report the unperturbed control and do not rely on it alone.
+- [ ] **Direct FM + refinement.** Reuse the trained Direct FM checkpoints and apply the same refinement procedure. Compare with a matched hybrid configuration using the same conditioning and training budget, rather than attributing differences in features to the bracket structure.
+- [ ] **Runtime and fair budgets.** Measure end-to-end time (feature extraction, model generation, refinement and projection), validity, initial/final energy, continuous endpoint distance and success on classical-matching failure cases. Compare both equal refinement steps and comparable total compute or candidate budgets. Save graph-level results and paired uncertainty estimates.
+
+### P1 — focused confirmation
+
+- [ ] Evaluate the existing Q-conditioned Model A with the same refinement; determine whether its higher standalone validity translates into a better final initializer.
+- [ ] Repeat the 6,000-epoch experiment with two additional seeds if resources permit; compare 3,000 vs. 6,000 epochs both before and after refinement. Retain the cheaper model if refinement largely removes the difference.
+- [ ] Compare exponential versus Cayley updates in the entire deterministic refinement pipeline, not just the learned-flow sampler. Report speed, validity and orthogonality at a matched accuracy budget.
+- [ ] Check final results on the independent graph split; report per-structure performance or graph-level bootstrap intervals. Use validation data for any new hyperparameter selection.
+
+### P2 — optional, only if time and compute permit
+
+- [ ] Run a small eight-node benchmark with classical matching, learned flow alone, random-start refinement and learned-start refinement. Include the strongest practical initialization baseline from P0. Do not repeat all ablations.
+- [ ] Repeat the single-seed nearest-sign expressivity comparisons if stronger empirical support is needed for the symmetry discussion.
+
+### Report and artifact preparation
+
+- [ ] Freeze the final reference, optimization and stochastic sampling configurations. Document checkpoint paths, exact training/refinement hyperparameters and software versions.
+- [ ] Review the proofs and raw evidence in `analysis.md` for Q1–Q3; keep Q-space and X-space expressivity, equilibrium and finite-time concentration, and integrator-only and end-to-end speed distinct.
+- [ ] Prepare the final tables and figures: expressivity ablation, learned vs. classical initialization, target-selection negative result, temperature/concentration and distribution metrics, integration accuracy/runtime.
+- [ ] Write the final report around the central result: learned double-bracket flows can provide effective initialization for manifold optimization, while stochastic refinement enables distributional generation. Report negative findings and limitations rather than presenting the method as a universally superior graph solver.
+- [ ] Run the full test suite and check that `main.py` and the original model remain unchanged; verify that both historical campaigns are intact.
+
+### Result preservation policy (mandatory for every future run)
+
+- Create a unique campaign ID and unique run IDs under `results/final_research/`. Never delete or overwrite completed campaigns, including unsuccessful or negative experiments.
+- Save each run's full configuration, metadata (including seeds, data split, source/checkpoint fingerprint, precision and runtime), status, logs, metrics, training history and checkpoints where applicable. Retain per-graph/per-sample results and generated permutations for distribution analysis.
+- Write results incrementally; preserve failed or interrupted runs with their status and resume from saved state where supported. Generate new campaign-specific summary tables, plots and analysis. Do not modify a historical `summary.csv` to incorporate new runs.
+- Record the reproduction commands, actual test output and any unfinished work. Verify historical result fingerprints before and after the new campaign. Do not commit or push without explicit instruction.
 
 ## References
 
@@ -555,4 +850,4 @@ The core contribution is a unified study of whether the flow can be represented,
 - R. W. Brockett, “Dynamical systems that sort lists, diagonalize matrices and solve linear programming problems,” Proceedings of the 27th IEEE Conference on Decision and Control, 1988.
 - R. T. Q. Chen and Y. Lipman, “Flow Matching on General Geometries,” ICLR, 2024 (background for manifold flow matching).
 
-The signed-permutation convention, expressivity analysis, energy-guided refinement, and numerical benchmarks are proposed extensions or implementation choices, not additional requirements explicitly specified by the course handout.
+The signed-permutation convention, expressivity analysis, energy-guided refinement and numerical benchmarks are implemented research extensions or implementation choices, not additional requirements explicitly specified by the course handout.

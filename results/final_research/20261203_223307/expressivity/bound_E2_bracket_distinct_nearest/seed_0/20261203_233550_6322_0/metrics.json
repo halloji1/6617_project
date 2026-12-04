@@ -1,0 +1,28 @@
+{
+  "spectrum": "unit",
+  "model_type": "double_bracket",
+  "target_strategy": "nearest_sign",
+  "parameters": 374178,
+  "train": {
+    "loss": 0.1983644167582194,
+    "loss_blocked": 0.10842540529039171,
+    "loss_allowed": 0.08993900484508938,
+    "bound": 0.12635358174641928,
+    "zero_loss": 0.31794801354408264
+  },
+  "val": {
+    "loss": 0.19369284311930338,
+    "loss_blocked": 0.10894125037723118,
+    "loss_allowed": 0.08475157949659559,
+    "bound": 0.12708114253150093,
+    "zero_loss": 0.31160682439804077
+  },
+  "test": {
+    "loss": 0.20090232955084908,
+    "loss_blocked": 0.10997780164082845,
+    "loss_allowed": 0.090924514664544,
+    "bound": 0.12638375494215223,
+    "zero_loss": 0.31700655817985535
+  },
+  "bound_holds": true
+}
