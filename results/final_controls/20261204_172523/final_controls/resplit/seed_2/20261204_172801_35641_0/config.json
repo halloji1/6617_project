@@ -1,0 +1,21 @@
+{
+  "seed": 2,
+  "split": "resplit",
+  "seed_data": 1,
+  "refinement": {
+    "refine_steps": 200,
+    "refine_step_size": 1.0,
+    "beta": 0.1
+  },
+  "timing_repeats": 3,
+  "checkpoints": {
+    "hybrid_c": {
+      "source_checkpoint": "results/final_research/20261203_223307/new_split/T1_C_fixed/seed_2/20261203_233332_6192_0/checkpoint_best.pt",
+      "source_checkpoint_sha256": "4cb23c57873bd8aa6a1624c1a4d84a0d07dc6cbe8e5cdd26db989ce75ffb991e"
+    },
+    "direct_c": {
+      "source_checkpoint": "results/final_research/20261203_223307/new_split/direct_C_fixed/seed_2/20261203_233332_6190_0/checkpoint_best.pt",
+      "source_checkpoint_sha256": "e145c008ea3637f3b1a1434293d16fa7fde05b4786eef036581dd74376e1f438"
+    }
+  }
+}

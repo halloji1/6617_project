@@ -4,6 +4,7 @@ import torch
 
 from features import matching_residual
 from geometry import random_skew, skew
+from integrators import exponential_step
 
 
 def energies(Q, A, B):
@@ -30,11 +31,12 @@ def temperature_schedule(name, temperature, steps):
     return [temperature * 0.01 ** (k / max(steps - 1, 1)) for k in range(steps)]
 
 
-def refine(Q, A, B, config, generator=None, record=None):
+def refine(Q, A, B, config, generator=None, record=None, *, step=exponential_step):
     """Deterministic (temperature 0) or Langevin refinement on SO(n).
 
-    Q <- Q exp(-h G + sqrt(2 T h) Z). record(step, Q) is called before each step
-    and once at the end.
+    The default uses Q <- Q exp(-h G + sqrt(2 T h) Z).
+    For deterministic refinement, step can be another SO(n) update.
+    record(k, Q) is called before each step and once at the end.
     """
     A, B = A.to(Q.dtype), B.to(Q.dtype)
     h, steps = config["refine_step_size"], config["refine_steps"]
@@ -43,10 +45,12 @@ def refine(Q, A, B, config, generator=None, record=None):
     for k, T in enumerate(schedule):
         if record is not None:
             record(k, Q)
-        move = -h * projected_gradient(Q, A, B, config["beta"])
+        velocity = -projected_gradient(Q, A, B, config["beta"])
         if T > 0:
-            move = move + (2 * T * h) ** 0.5 * random_skew(len(Q), Q.shape[-1], generator).to(Q)
-        Q = Q @ torch.matrix_exp(move)
+            noise = (2 * T * h) ** 0.5 * random_skew(len(Q), Q.shape[-1], generator).to(Q)
+            Q = exponential_step(Q, h * velocity + noise, 1)
+        else:
+            Q = step(Q, velocity, h)
     if record is not None:
         record(steps, Q)
     return Q

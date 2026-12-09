@@ -1,0 +1,61 @@
+{
+  "source": "results/final_research/20261203_223307/stochastic/T1_C_fixed/seed_0/20261203_234314_6406_0/metrics.json",
+  "sha256": "2c8493db9b849d431cacf515c09c2b116871b2f004e47759ea24b28097896c64",
+  "noise_seed": 100,
+  "groups": {
+    "S1": {
+      "valid": 0.001953125,
+      "archived_valid": 0.001953125,
+      "settings": {
+        "beta": 0.1
+      }
+    },
+    "S2": {
+      "valid": 0.375,
+      "archived_valid": 0.375,
+      "settings": {
+        "refine_step_size": 1.0,
+        "refine_steps": 200,
+        "beta": 0.1
+      }
+    },
+    "S3": {
+      "valid": 0.6015625,
+      "archived_valid": 0.6015625,
+      "settings": {
+        "refine_step_size": 1.0,
+        "refine_steps": 200,
+        "beta": 0.1,
+        "temperature": 0.01,
+        "schedule": "fixed"
+      }
+    },
+    "S4": {
+      "valid": 0.2890625,
+      "archived_valid": 0.2890625,
+      "settings": {
+        "beta": 0.1
+      }
+    },
+    "S5": {
+      "valid": 0.8359375,
+      "archived_valid": 0.8359375,
+      "settings": {
+        "refine_step_size": 1.0,
+        "refine_steps": 200,
+        "beta": 0.1
+      }
+    },
+    "S6": {
+      "valid": 0.853515625,
+      "archived_valid": 0.853515625,
+      "settings": {
+        "refine_step_size": 1.0,
+        "refine_steps": 200,
+        "beta": 0.1,
+        "temperature": 0.003,
+        "schedule": "fixed"
+      }
+    }
+  }
+}

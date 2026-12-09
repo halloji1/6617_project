@@ -25,16 +25,24 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 FINAL = ROOT / "results" / "final_research"
+ARCHIVE = FINAL / "20261203_223307"
+FOLLOW_UP = ROOT / "results" / "final_controls"
 
 
 def now():
     return datetime.now().strftime("%Y%m%d_%H%M%S")
 
 
-def new_campaign():
-    path = FINAL / now()
-    path.mkdir(parents=True)  # fails if it exists
-    return path
+def new_campaign(parent=FINAL):
+    stamp, suffix = now(), 1
+    path = parent / stamp
+    while True:
+        try:
+            path.mkdir(parents=True)
+            return path
+        except FileExistsError:
+            path = parent / f"{stamp}_{suffix:02d}"
+            suffix += 1
 
 
 def current_campaign():
@@ -120,6 +128,15 @@ def completed(campaign, experiment, name, seed):
     """The finished run directory, or None."""
     runs = find_runs(campaign, experiment, name, seed)
     return runs[-1] if runs else None
+
+
+def archived_run(experiment, name, seed):
+    """Find a completed run without updating the archived status files."""
+    statuses = sorted(seed_dir(ARCHIVE, experiment, name, seed).glob("*/status.json"))
+    for status in reversed(statuses):
+        if read_json(status)["status"] == "completed":
+            return status.parent
+    raise FileNotFoundError(f"Archived run missing: {experiment}/{name}/seed_{seed}")
 
 
 def update_manifest(campaign):

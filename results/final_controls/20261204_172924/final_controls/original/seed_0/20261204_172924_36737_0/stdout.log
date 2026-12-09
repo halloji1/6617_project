@@ -1,0 +1,33 @@
+hungarian baseline valid 0.69921875 seconds 0.004984041006537154
+masked_exact baseline valid 1.0 seconds 0.007990915997652337
+haar unrefined valid 0.001953125 seconds 0.005453874997328967
+haar equal_steps valid 0.375 seconds 0.3053566669987049
+hybrid_c unrefined valid 0.2890625 seconds 0.07322029100032523
+hybrid_c equal_steps valid 0.8359375 seconds 0.3725350000022445
+hybrid_cd unrefined valid 0.291015625 seconds 0.07504966700798832
+hybrid_cd equal_steps valid 0.841796875 seconds 0.36987312498968095
+direct_cd unrefined valid 0.26953125 seconds 0.0640768329903949
+direct_cd equal_steps valid 0.802734375 seconds 0.3552312499959953
+q_hybrid_cd unrefined valid 0.337890625 seconds 0.07342029199935496
+q_hybrid_cd equal_steps valid 0.873046875 seconds 0.37129087501671165
+longer_hybrid_c unrefined valid 0.40625 seconds 0.07692220900207758
+longer_hybrid_c equal_steps valid 0.890625 seconds 0.37591287499526516
+perturbed_hungarian unrefined valid 0.69921875 seconds 0.011306458007311448
+perturbed_hungarian equal_steps valid 0.9765625 seconds 0.2996844169974793
+polar unrefined valid 0.57421875 seconds 0.007448707998264581
+polar equal_steps valid 0.837890625 seconds 0.3002212090068497
+hybrid_c_masked unrefined valid 0.693359375 seconds 0.07441279198974371
+hungarian_without_perturbation equal_steps valid 0.69921875 seconds 0.3011712500010617
+haar matched_latency valid 0.380859375 seconds 0.35985366598470137
+perturbed_hungarian matched_latency valid 0.9765625 seconds 0.36685033299727365
+polar matched_latency valid 0.86328125 seconds 0.3527918750187382
+direct_cd matched_latency valid 0.802734375 seconds 0.365464916016208
+hybrid_c_cayley equal_steps valid 0.8359375 seconds 0.2813516669848468
+haar archived_langevin valid 0.6015625 seconds 0.3555433329893276
+hybrid_c archived_langevin valid 0.853515625 seconds 0.42899983399547637
+archive replay S1 {'valid': 0.001953125, 'archived_valid': 0.001953125, 'settings': {'beta': 0.1}}
+archive replay S2 {'valid': 0.375, 'archived_valid': 0.375, 'settings': {'refine_step_size': 1.0, 'refine_steps': 200, 'beta': 0.1}}
+archive replay S3 {'valid': 0.6015625, 'archived_valid': 0.6015625, 'settings': {'refine_step_size': 1.0, 'refine_steps': 200, 'beta': 0.1, 'temperature': 0.01, 'schedule': 'fixed'}}
+archive replay S4 {'valid': 0.2890625, 'archived_valid': 0.2890625, 'settings': {'beta': 0.1}}
+archive replay S5 {'valid': 0.8359375, 'archived_valid': 0.8359375, 'settings': {'refine_step_size': 1.0, 'refine_steps': 200, 'beta': 0.1}}
+archive replay S6 {'valid': 0.853515625, 'archived_valid': 0.853515625, 'settings': {'refine_step_size': 1.0, 'refine_steps': 200, 'beta': 0.1, 'temperature': 0.003, 'schedule': 'fixed'}}

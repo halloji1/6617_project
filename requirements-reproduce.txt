@@ -1,0 +1,5 @@
+# Versions used to replay the published checkpoint experiments with Python 3.12.
+torch==2.15.0
+numpy==1.26.4
+scipy==1.16.2
+pytest==9.2.0

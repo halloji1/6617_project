@@ -114,11 +114,9 @@ def fit(model, train_samples, config, val_set=None, run_dir=None):
 
 
 @torch.no_grad()
-def sample(model, A, B, config, Q0=None, step=exponential_step, model_dtype=torch.float32):
-    """Integrate from t=0 to t=1 and return (Q_final, P_pred), both [batch, n, n].
-
-    Another integrator can be passed as step(Q, omega, dt).
-    """
+def integrate_flow(model, A, B, config, Q0=None, step=exponential_step,
+                   model_dtype=torch.float32):
+    """Integrate the learned flow from t=0 to t=1 on a batch of graph pairs."""
     model.eval()
     device = config["device"]
     A, B = A.to(device), B.to(device)
@@ -133,6 +131,12 @@ def sample(model, A, B, config, Q0=None, step=exponential_step, model_dtype=torc
         omega = model(Q.to(model_dtype), A.to(model_dtype), B.to(model_dtype), t.to(model_dtype))
         Q = step(Q, omega.double(), dt)
 
+    return Q
+
+
+def sample(model, A, B, config, Q0=None, step=exponential_step, model_dtype=torch.float32):
+    """Return the integrated state and its Hungarian projection, both [batch, n, n]."""
+    Q = integrate_flow(model, A, B, config, Q0, step, model_dtype)
     return Q, project_to_permutation(Q).to(A.dtype)
 
 

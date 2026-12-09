@@ -1,0 +1,29 @@
+{
+  "seed": 1,
+  "split": "original",
+  "seed_data": 0,
+  "refinement": {
+    "refine_steps": 200,
+    "refine_step_size": 1.0,
+    "beta": 0.1
+  },
+  "timing_repeats": 3,
+  "checkpoints": {
+    "hybrid_c": {
+      "source_checkpoint": "results/final_research/20261203_223307/signed_targets/T1_C_fixed/seed_1/20261203_225623_4041_0/checkpoint_best.pt",
+      "source_checkpoint_sha256": "e71992428464a71a773f80bf2642a79588a64cebdbcd9a70ec684f3e1ae2de99"
+    },
+    "hybrid_cd": {
+      "source_checkpoint": "results/final_research/20261203_223307/signed_targets/T2_CD_fixed/seed_1/20261203_225653_4040_0/checkpoint_best.pt",
+      "source_checkpoint_sha256": "b2189c79bb3ec6e78b71db9bc66dc012a0a97662bee83a0e5d957e577d0efaed"
+    },
+    "direct_cd": {
+      "source_checkpoint": "results/final_research/20261203_223307/expressivity/E1_direct_fixed/seed_1/20261203_224547_4042_0/checkpoint_best.pt",
+      "source_checkpoint_sha256": "47bb57e4853ac72941712f7635464e568a1d5bcd87b6353c911d1ce74a2cbd17"
+    },
+    "q_hybrid_cd": {
+      "source_checkpoint": "results/final_research/20261203_223307/reference/old_n6_final_Q/seed_1/20261203_225707_4039_0/checkpoint_best.pt",
+      "source_checkpoint_sha256": "7bc7857780c84ec5baed54c9d61818ea27d45a67152c0dcbefa45dcd84bfa2f7"
+    }
+  }
+}

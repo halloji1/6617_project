@@ -1,0 +1,49 @@
+{
+  "campaign": "20261204_172924",
+  "updated": "20261204_173203",
+  "pending": [],
+  "runs": [
+    {
+      "run": "final_controls/original/seed_0/20261204_172924_36737_0",
+      "status": "completed",
+      "pid": 36737,
+      "updated": "2026-12-04T17:29:56.960350",
+      "seconds": 32.74239420890808
+    },
+    {
+      "run": "final_controls/original/seed_1/20261204_172956_36737_0",
+      "status": "completed",
+      "pid": 36737,
+      "updated": "2026-12-04T17:30:26.677864",
+      "seconds": 29.649583101272583
+    },
+    {
+      "run": "final_controls/original/seed_2/20261204_173026_36737_0",
+      "status": "completed",
+      "pid": 36737,
+      "updated": "2026-12-04T17:30:56.568225",
+      "seconds": 29.82166290283203
+    },
+    {
+      "run": "final_controls/resplit/seed_0/20261204_173056_36737_0",
+      "status": "completed",
+      "pid": 36737,
+      "updated": "2026-12-04T17:31:19.009730",
+      "seconds": 22.2534658908844
+    },
+    {
+      "run": "final_controls/resplit/seed_1/20261204_173119_36737_0",
+      "status": "completed",
+      "pid": 36737,
+      "updated": "2026-12-04T17:31:40.976233",
+      "seconds": 21.90101408958435
+    },
+    {
+      "run": "final_controls/resplit/seed_2/20261204_173140_36737_0",
+      "status": "completed",
+      "pid": 36737,
+      "updated": "2026-12-04T17:32:03.208559",
+      "seconds": 22.167126178741455
+    }
+  ]
+}

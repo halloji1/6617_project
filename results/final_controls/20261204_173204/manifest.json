@@ -1,0 +1,28 @@
+{
+  "campaign": "20261204_173204",
+  "updated": "20261204_173309",
+  "pending": [],
+  "runs": [
+    {
+      "run": "distribution/T1_C_fixed/seed_0/20261204_173205_36735_0",
+      "status": "completed",
+      "pid": 36735,
+      "updated": "2026-12-04T17:32:26.774782",
+      "seconds": 21.484050750732422
+    },
+    {
+      "run": "distribution/T1_C_fixed/seed_1/20261204_173226_36735_0",
+      "status": "completed",
+      "pid": 36735,
+      "updated": "2026-12-04T17:32:48.665357",
+      "seconds": 21.823699951171875
+    },
+    {
+      "run": "distribution/T1_C_fixed/seed_2/20261204_173248_36735_0",
+      "status": "completed",
+      "pid": 36735,
+      "updated": "2026-12-04T17:33:09.774451",
+      "seconds": 21.040274143218994
+    }
+  ]
+}

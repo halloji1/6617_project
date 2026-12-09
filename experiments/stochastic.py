@@ -14,7 +14,7 @@ import campaign as cp
 import metrics
 from energy import energies, refine
 from evaluation import pair_info, sample_rows, source, trained, valid_permutations
-from geometry import project_to_permutation
+from geometry import nearest_signed_target, project_to_permutation
 from pipeline import sample
 from train_research import data_for
 
@@ -25,12 +25,14 @@ TEMPERATURES = (0.0003, 0.001, 0.003, 0.01, 0.03)
 SCHEDULES = ("fixed", "anneal")
 
 
-def nearest_valid_distance(Q, eval_set):
-    """Distance from each Q to the closest signed matrix of any valid permutation."""
+def nearest_valid_distance(Q, eval_set, *, valid_sets=None):
+    """Distance from each Q to the closest valid signed permutation in SO(n)."""
+    if valid_sets is None:
+        valid_sets = (valid_permutations(A, B) for A, B in zip(eval_set["A"], eval_set["B"]))
     best = []
-    for q, A, B in zip(Q, eval_set["A"], eval_set["B"]):
-        overlap = (valid_permutations(A, B) * q.abs()).sum(dim=(1, 2)).max()
-        best.append((q.square().sum() + len(q) - 2 * overlap).clamp(min=0).sqrt())
+    for q, valid in zip(Q, valid_sets):
+        closest_lifts = nearest_signed_target(q.expand_as(valid), valid)
+        best.append(torch.linalg.matrix_norm(q - closest_lifts).min())
     return torch.stack(best)
 
 

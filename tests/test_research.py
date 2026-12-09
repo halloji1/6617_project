@@ -27,6 +27,21 @@ def batch_of(n=N, size=24):
     return data.stack([data.make_graph_pair(n, 0.5, generator) for _ in range(size)])
 
 
+def test_refinement_cayley_preserves_so():
+    batch = batch_of()
+    Q0 = sample_so(N, len(batch["A"]))
+    config = {"refine_steps": 20, "refine_step_size": 1.0, "beta": 0.1}
+    Q = refine(Q0, batch["A"], batch["B"], config, step=cayley_step)
+    identity = torch.eye(N, dtype=Q.dtype).expand_as(Q)
+    torch.testing.assert_close(Q.mT @ Q, identity, atol=1e-12, rtol=0)
+    torch.testing.assert_close(torch.linalg.det(Q), torch.ones_like(Q[:, 0, 0]),
+                               atol=1e-12, rtol=0)
+    initial = sum(w * result for w, result in zip((1.0, 0.1), energies(Q0, batch["A"].double(),
+                                                                    batch["B"].double())))
+    graph, perm = energies(Q, batch["A"].double(), batch["B"].double())
+    assert (graph + 0.1 * perm < initial).all()
+
+
 # --- targets ---------------------------------------------------------------
 
 @pytest.mark.parametrize("strategy", ["fixed", "random_sign", "nearest_sign"])

@@ -1,0 +1,30 @@
+hungarian baseline valid 0.69921875 seconds 0.005962665978586301
+masked_exact baseline valid 1.0 seconds 0.007909042004030198
+haar unrefined valid 0.001953125 seconds 0.006273916020290926
+haar equal_steps valid 0.375 seconds 0.30679216599673964
+hybrid_c unrefined valid 0.3125 seconds 0.07424341698060744
+hybrid_c equal_steps valid 0.84375 seconds 0.3683837910066359
+hybrid_cd unrefined valid 0.28125 seconds 0.07758345798356459
+hybrid_cd equal_steps valid 0.84375 seconds 0.38994566700421274
+direct_cd unrefined valid 0.21875 seconds 0.06361804198240861
+direct_cd equal_steps valid 0.79296875 seconds 0.36444133397890255
+q_hybrid_cd unrefined valid 0.365234375 seconds 0.07497870901715942
+q_hybrid_cd equal_steps valid 0.875 seconds 0.3665163750119973
+perturbed_hungarian unrefined valid 0.69921875 seconds 0.011876875010784715
+perturbed_hungarian equal_steps valid 0.9765625 seconds 0.3087563329900149
+polar unrefined valid 0.57421875 seconds 0.007931916014058515
+polar equal_steps valid 0.837890625 seconds 0.30488024998339824
+hungarian_without_perturbation equal_steps valid 0.69921875 seconds 0.3060337910137605
+haar matched_latency valid 0.380859375 seconds 0.3836328329925891
+perturbed_hungarian matched_latency valid 0.9765625 seconds 0.36797566700261086
+polar matched_latency valid 0.869140625 seconds 0.3686329999763984
+direct_cd matched_latency valid 0.79296875 seconds 0.37025554198771715
+hybrid_c_cayley equal_steps valid 0.84375 seconds 0.28622279199771583
+haar archived_langevin valid 0.56640625 seconds 0.36556141698383726
+hybrid_c archived_langevin valid 0.869140625 seconds 0.44305966698448174
+archive replay S1 {'valid': 0.001953125, 'archived_valid': 0.001953125, 'settings': {'beta': 0.1}}
+archive replay S2 {'valid': 0.375, 'archived_valid': 0.375, 'settings': {'refine_step_size': 1.0, 'refine_steps': 200, 'beta': 0.1}}
+archive replay S3 {'valid': 0.56640625, 'archived_valid': 0.56640625, 'settings': {'refine_step_size': 1.0, 'refine_steps': 200, 'beta': 0.1, 'temperature': 0.01, 'schedule': 'fixed'}}
+archive replay S4 {'valid': 0.3125, 'archived_valid': 0.3125, 'settings': {'beta': 0.1}}
+archive replay S5 {'valid': 0.84375, 'archived_valid': 0.84375, 'settings': {'refine_step_size': 1.0, 'refine_steps': 200, 'beta': 0.1}}
+archive replay S6 {'valid': 0.869140625, 'archived_valid': 0.869140625, 'settings': {'refine_step_size': 1.0, 'refine_steps': 200, 'beta': 0.1, 'temperature': 0.003, 'schedule': 'fixed'}}

@@ -16,7 +16,7 @@ from evaluation import pair_info, source, trained, valid_permutations
 from features import compatibility_mask, structural_cost
 from geometry import compatible_projection, project_to_permutation, sample_so
 from pipeline import sample
-from train_research import data_for
+from train_research import data_for, load_model
 
 DRAWS = 1024
 BLOCKS = (1, 4, 16, 64)
@@ -76,18 +76,45 @@ def scores(P, valid):
     return result, ids
 
 
+def archived_models(experiment, name, seeds):
+    for seed in seeds:
+        path = cp.archived_run(experiment, name, seed)
+        model, config = load_model(path)
+        yield seed, model, config, path
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--experiment", default="signed_targets")
     parser.add_argument("--model", default="T1_C_fixed")
+    parser.add_argument("--seeds", type=int, choices=(0, 1, 2), nargs="+", default=(0, 1, 2))
+    parser.add_argument("--replay-archive", action="store_true",
+                        help="use frozen archived weights and settings and write to a fresh directory")
     args = parser.parse_args()
-    campaign = cp.current_campaign()
-    for seed, model, config, model_path in trained(args.experiment, args.model):
+    seeds = tuple(dict.fromkeys(args.seeds))
+    if args.replay_archive:
+        torch.set_num_threads(1)
+        campaign = cp.new_campaign(cp.FOLLOW_UP)
+        models = archived_models(args.experiment, args.model, seeds)
+    else:
+        campaign = cp.current_campaign()
+        models = trained(args.experiment, args.model, seeds=seeds, campaign=campaign)
+    for seed, model, config, model_path in models:
         if cp.completed(campaign, "distribution", args.model, seed):
             continue
-        stochastic = cp.completed(campaign, "stochastic", args.model, seed)
-        settings = cp.read_json(stochastic / "metrics.json")["S6"]["settings"]
-        run_config = {**config, **source(model_path), "draws": DRAWS, "refinement": settings}
+        if args.replay_archive:
+            stochastic = cp.archived_run("stochastic", args.model, seed)
+            saved = cp.archived_run("distribution", args.model, seed) / "draws.npz"
+        else:
+            stochastic = cp.completed(campaign, "stochastic", args.model, seed)
+            if stochastic is None:
+                raise FileNotFoundError(f"Run stochastic refinement for {args.model}, seed {seed} first")
+            saved = None
+        settings_path = stochastic / "metrics.json"
+        settings = cp.read_json(settings_path)["S6"]["settings"]
+        run_config = {**config, **source(model_path), "draws": DRAWS, "refinement": settings,
+                      "settings_source": str(settings_path.relative_to(cp.ROOT)),
+                      "settings_sha256": cp.file_hash(settings_path)}
         with cp.run(campaign, "distribution", args.model, seed, run_config) as path:
             data = data_for(config)
             test, n = data["sets"]["test"], config["n"]
@@ -131,7 +158,7 @@ def main():
                 add("exact_uniform", lambda: valid[torch.randint(len(valid), (DRAWS,),
                                                                  generator=generator)])
                 for name, P in outputs.items():
-                    result, ids = scores(P, valid)
+                    result, _ = scores(P, valid)
                     rows.append({**pair, "seed": seed, "method": name, **result,
                                  "runtime": seconds[name] / DRAWS})
                     draws[f"{name}_pair{k}"] = P.argmax(dim=-1).numpy().astype(np.int8)
@@ -139,6 +166,19 @@ def main():
                                                  for r in rows[-len(outputs):]}, flush=True)
             cp.write_csv(path / "sample_results.csv", rows)
             np.savez_compressed(path / "draws.npz", **draws)
+            if saved is not None:
+                with np.load(saved) as original:
+                    different = sorted(key for key, values in draws.items()
+                                       if key not in original or not np.array_equal(values, original[key]))
+                    missing = sorted(set(original.files) - draws.keys())
+                cp.write_json(path / "archive_comparison.json", {
+                    "source": str(saved.relative_to(cp.ROOT)), "sha256": cp.file_hash(saved),
+                    "compared_arrays": len(draws), "differing_arrays": different,
+                    "missing_arrays": missing})
+        if args.replay_archive:
+            print(f"seed {seed} complete", flush=True)
+    if args.replay_archive:
+        print(campaign)
 
 
 if __name__ == "__main__":

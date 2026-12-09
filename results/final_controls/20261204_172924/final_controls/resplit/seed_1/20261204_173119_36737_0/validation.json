@@ -1,0 +1,54 @@
+{
+  "classical": {
+    "perturbed_hungarian": [
+      0.25,
+      {
+        "0.25": 0.984375,
+        "0.5": 0.984375,
+        "1.0": 0.984375,
+        "2.0": 0.97265625,
+        "4.0": 0.32421875
+      }
+    ],
+    "polar": [
+      4.0,
+      {
+        "0.25": 0.8984375,
+        "0.5": 0.890625,
+        "1.0": 0.91015625,
+        "2.0": 0.91015625,
+        "4.0": 0.9296875
+      }
+    ]
+  },
+  "latency": {
+    "haar": {
+      "reference": "hybrid_c",
+      "target_batch_seconds": 0.20649479201529175,
+      "fixed_seconds": 0.002860124019207433,
+      "seconds_per_step": 0.0008346502100175712,
+      "chosen_steps": 243
+    },
+    "perturbed_hungarian": {
+      "reference": "hybrid_c",
+      "target_batch_seconds": 0.20649479201529175,
+      "fixed_seconds": 0.0058440410066396,
+      "seconds_per_step": 0.00083040625002468,
+      "chosen_steps": 241
+    },
+    "polar": {
+      "reference": "hybrid_c",
+      "target_batch_seconds": 0.20649479201529175,
+      "fixed_seconds": 0.004046292015118524,
+      "seconds_per_step": 0.0008400922900182195,
+      "chosen_steps": 240
+    },
+    "direct_c": {
+      "reference": "hybrid_c",
+      "target_batch_seconds": 0.20649479201529175,
+      "fixed_seconds": 0.03174200002104044,
+      "seconds_per_step": 0.000842650414997479,
+      "chosen_steps": 207
+    }
+  }
+}
